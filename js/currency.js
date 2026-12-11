@@ -14,15 +14,16 @@
 (function () {
   var PRICES = {
     ghost:     { GBP: 'From £800',   USD: 'From $1,000' },
-    mixing:    { GBP: 'From £150',   USD: 'From $199' },
+    mixing:    { GBP: 'From £80',    USD: 'From $105' },
     priority:  { GBP: 'From £2,500', USD: 'From $3,500' },
     essentials:{ GBP: '£20',         USD: '$25' },
     template:  { GBP: 'Free',        USD: 'Free' },
     // /vocals page
-    vocalMix:     { GBP: '£60',       USD: '$80' },
-    fullVocalMix: { GBP: '£120',      USD: '$160' },
-    mixMaster:    { GBP: '£150',      USD: '$200' },
-    extraRound:   { GBP: '£15',       USD: '$20' }
+    vocalMix:     { GBP: '£80',       USD: '$105' },
+    fullVocalMix: { GBP: '£150',      USD: '$200' },
+    mixMaster:    { GBP: '£250',      USD: '$330' },
+    extraRound:   { GBP: '£25',       USD: '$35' },
+    comping:      { GBP: '£50',       USD: '$65' }
   };
 
   var LABELS = {
