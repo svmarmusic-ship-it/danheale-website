@@ -1350,9 +1350,10 @@
 
     .work-spotify-link:hover { opacity: 0.7; }
 
-    .about-media--portrait { aspect-ratio: 1 / 1; width: 100%; max-width: 520px; justify-self: end; align-self: start; margin-top: 8px; }
-    .about-media--portrait img { object-position: center 20%; }
-    @media (max-width: 760px) { .about-media--portrait { justify-self: start; max-width: 100%; } }
+    .about-media--portrait { aspect-ratio: auto; width: 100%; max-width: none; justify-self: stretch; align-self: stretch; min-height: 420px; }
+    .about-media--portrait img { position: absolute; inset: 0; height: 118%; object-position: center 30%; }
+    @media (max-width: 1150px) { .about-media--portrait { aspect-ratio: 4 / 5; align-self: center; min-height: 0; } }
+    @media (max-width: 760px) { .about-media--portrait { aspect-ratio: 1 / 1; } }
 
     /* Muso credits card */
     .muso-card {
