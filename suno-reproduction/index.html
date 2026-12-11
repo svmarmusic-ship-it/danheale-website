@@ -504,6 +504,26 @@
       font-weight: 500;
     }
 
+    .form-field label .req,
+    .form-field label .opt {
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .form-field.has-error input,
+    .form-field.has-error select,
+    .form-field.has-error textarea {
+      border-color: rgba(255, 107, 107, 0.6);
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: #ff6b6b;
+      line-height: 1.4;
+    }
+
     .form-field input,
     .form-field select,
     .form-field textarea {
@@ -947,44 +967,55 @@
     >
       <div class="form-row">
         <div class="form-field">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
+          <label for="name">Your name <span class="req">(Required)</span></label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required autocomplete="name">
         </div>
         <div class="form-field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email">
+          <label for="artistName">Artist name <span class="opt">(if different)</span></label>
+          <input type="text" id="artistName" name="artistName" placeholder="Artist / project name">
         </div>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email <span class="req">(Required)</span></label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required autocomplete="email">
       </div>
 
       <div class="form-row">
         <div class="form-field">
-          <label for="projectType">Project type</label>
+          <label for="projectType">What do you need? <span class="req">(Required)</span></label>
           <select id="projectType" name="projectType" required>
-            <option value="" disabled>Select a service</option>
-            <option value="suno-reproduction" selected>Suno Reproduction</option>
+            <option value="" disabled>Choose a service</option>
             <option value="ghost-production">Ghost Production</option>
-            <option value="mixing-finishing">Mixing &amp; Finishing</option>
+            <option value="mixing">Mixing</option>
+            <option value="mix-master">Mixing &amp; Mastering</option>
+            <option value="vocal-mixing">Vocal Mixing</option>
             <option value="remix">Remix</option>
+            <option value="suno-reproduction" selected>Suno Reproduction</option>
             <option value="other">Other</option>
           </select>
         </div>
         <div class="form-field">
-          <label for="budget">Budget range</label>
-          <select id="budget" name="budget" required data-budget>
-            <option value="" disabled selected>Select a budget</option>
-            <option value="Under £800">Under £800</option>
-            <option value="£800–£1,500">£800–£1,500</option>
-            <option value="£1,500–£3,000">£1,500–£3,000</option>
-            <option value="£3,000+">£3,000+</option>
-            <option value="Not sure yet">Not sure yet</option>
+          <label for="trackCount">How many tracks? <span class="req">(Required)</span></label>
+          <select id="trackCount" name="trackCount" required>
+            <option value="" disabled selected>Choose one</option>
+            <option value="1 track">1 track</option>
+            <option value="2–3 tracks">2–3 tracks</option>
+            <option value="4–6 tracks (EP)">4–6 tracks (EP)</option>
+            <option value="7+ tracks (album)">7+ tracks (album)</option>
           </select>
           <input type="hidden" name="currency" value="GBP">
         </div>
       </div>
 
       <div class="form-field">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" placeholder="Share your Suno demo link, tell me the genre, the vibe, and what you're releasing it for..." required></textarea>
+        <label for="message">Tell me more about your project <span class="opt">(deadlines, genre, references etc.)</span></label>
+        <textarea id="message" name="message" placeholder="Genre, vibe, what you're releasing it for, deadline..."></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="demoLink">Link to your Suno demo <span class="opt">(if available)</span></label>
+        <input type="url" id="demoLink" name="demoLink" placeholder="WeTransfer, Dropbox, Google Drive or SoundCloud link">
       </div>
 
       <button type="submit" class="form-submit">
@@ -1068,9 +1099,48 @@
   var form = document.getElementById('contactForm');
   var successMsg = document.getElementById('formSuccess');
 
+  form.addEventListener('input', clearFieldError);
+  form.addEventListener('change', clearFieldError);
+  function clearFieldError(e) {
+    var wrap = e.target.closest && e.target.closest('.form-field.has-error');
+    if (!wrap) return;
+    wrap.classList.remove('has-error');
+    var err = wrap.querySelector('.field-error');
+    if (err) err.remove();
+  }
+
   form.addEventListener('submit', function(e) {
     e.preventDefault();
     var submitBtn = form.querySelector('.form-submit');
+
+    // Inline validation for required fields
+    var firstInvalid = null;
+    form.querySelectorAll('.field-error').forEach(function(el) { el.remove(); });
+    form.querySelectorAll('.form-field.has-error').forEach(function(el) { el.classList.remove('has-error'); });
+    form.querySelectorAll('input, select, textarea').forEach(function(field) {
+      if (field.type === 'hidden') return;
+      var val = (field.value || '').trim();
+      var msg = '';
+      if (field.required && !val) {
+        msg = field.tagName === 'SELECT' ? 'Choose an option.' : 'This field is required.';
+      } else if (val && field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        msg = 'Enter a valid email address.';
+      } else if (val && field.type === 'url' && !/^https?:\/\/\S+\.\S+/i.test(val)) {
+        if (/^\S+\.\S+/.test(val)) { field.value = 'https://' + val; }
+        else { msg = 'Paste a full link, e.g. https://we.tl/...'; }
+      }
+      if (msg) {
+        var wrap = field.closest('.form-field');
+        wrap.classList.add('has-error');
+        var err = document.createElement('span');
+        err.className = 'field-error';
+        err.setAttribute('role', 'alert');
+        err.textContent = msg;
+        wrap.appendChild(err);
+        if (!firstInvalid) firstInvalid = field;
+      }
+    });
+    if (firstInvalid) { firstInvalid.focus(); return; }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
