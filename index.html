@@ -1347,6 +1347,46 @@
 
     .work-spotify-link:hover { opacity: 0.7; }
 
+    .about-media--portrait { aspect-ratio: 4 / 5; }
+    .about-media--portrait img { object-position: center 15%; }
+
+    /* Muso credits card */
+    .muso-card {
+      display: flex; flex-direction: column; gap: 22px;
+      padding: 28px; min-height: 352px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .muso-card:hover { border-color: rgba(var(--accent-rgb), 0.45); box-shadow: 0 12px 40px rgba(var(--accent-rgb), 0.12); }
+    .muso-head { display: flex; align-items: center; gap: 18px; }
+    .muso-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(var(--accent-rgb), 0.35); flex-shrink: 0; }
+    .muso-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .muso-claimed { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent); letter-spacing: 0.04em; }
+    .muso-name { font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; letter-spacing: 0.01em; }
+    .muso-roles { font-size: 13px; color: var(--text-mid); }
+    .muso-loc { font-size: 12px; color: var(--text-dim); }
+    .muso-badge { margin-left: auto; align-self: flex-start; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; padding: 6px 10px; border: 1px solid var(--border); color: var(--text-mid); }
+    .muso-stats { list-style: none; margin: 0; padding: 16px 0; display: flex; gap: 28px; flex-wrap: wrap; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .muso-stats li { display: flex; flex-direction: column; gap: 2px; }
+    .muso-stats strong { font-size: 15px; font-weight: 500; }
+    .muso-stats span { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+    .muso-credits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+    .muso-credits li { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .muso-art { width: 56px; height: 56px; flex-shrink: 0; object-fit: cover; display: block; border: 1px solid var(--border); }
+    .muso-track { display: flex; flex-direction: column; min-width: 0; }
+    .muso-track b { font-size: 14px; font-weight: 500; line-height: 1.3; }
+    .muso-track small { font-size: 12px; color: var(--text-dim); line-height: 1.4; margin-top: 2px; }
+    .muso-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .muso-tag { font-size: 10px; padding: 2px 7px; border: 1px solid var(--border); color: var(--text-mid); white-space: nowrap; }
+    .muso-more { margin-top: auto; font-size: 13px; font-weight: 500; color: var(--accent); }
+    @media (max-width: 760px) {
+      .muso-card { padding: 22px; }
+      .muso-credits { grid-template-columns: 1fr; }
+      .muso-badge { display: none; }
+      .muso-avatar { width: 64px; height: 64px; }
+    }
+
     /* ─── REDUCED MOTION (additions) ─────────────────────── */
     @media (prefers-reduced-motion: reduce) {
       #cursor-glow { display: none; }
@@ -1548,11 +1588,9 @@
     <p class="about-credentials" data-reveal><strong>100M+ streams</strong> across platforms, <strong>credits with Universal, Sony, Warner</strong> &amp; independent labels, and <strong>UK Silver certified</strong> — 6.5M Spotify streams. <strong>5-star rated</strong> across 200+ client projects, with <strong>200+ tracks delivered</strong> for clients worldwide, alongside <strong>international DJ residencies</strong> and bookings. <strong>Based in Newcastle, UK</strong> — available globally.</p>
   </div>
 
-  <figure class="about-media" data-reveal data-parallax>
-    <video muted loop playsinline preload="auto"
-      poster="/assets/images/gear-detail-loop-poster.jpg"
-      src="/assets/videos/gear-detail-loop.mp4"
-      aria-label="Close-up of a mixing console under violet and blue studio light: faders, knobs and VU meters"></video>
+  <figure class="about-media about-media--portrait" data-reveal data-parallax>
+    <img src="/assets/images/dan-studio-portrait.jpg" width="1200" height="1500" loading="lazy"
+      alt="Dan Heale in his studio, monitors and mixing setup behind him under violet light">
   </figure>
 </section>
 
@@ -1562,15 +1600,32 @@
   <h2 class="section-title" id="work-label" data-reveal>Selected work</h2>
 
   <div class="work-grid">
-    <div class="work-embeds" data-reveal>
-      <iframe
-        src="https://open.spotify.com/embed/playlist/3lEUOgRppfqjeRlIvy3B3h?utm_source=generator"
-        width="100%" height="352" frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-        title="Dan Heale — selected works playlist on Spotify">
-      </iframe>
-    </div>
+    <a class="muso-card" data-reveal href="https://muso.ai/profile/3d8a2caf-c17b-4d32-996d-e0e7f318cc7c" target="_blank" rel="noopener noreferrer" aria-label="View Dan Heale's verified credits on Muso.AI">
+      <div class="muso-head">
+        <img class="muso-avatar" src="/assets/images/dan-avatar.jpg" width="160" height="160" alt="" loading="lazy">
+        <div class="muso-id">
+          <span class="muso-claimed"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Claimed</span>
+          <span class="muso-name">Dan Heale</span>
+          <span class="muso-roles">Producer · Engineer · Remixer</span>
+          <span class="muso-loc">Newcastle, England</span>
+        </div>
+        <span class="muso-badge">MUSO.AI</span>
+      </div>
+      <ul class="muso-stats">
+        <li><strong>133</strong><span>verified credits</span></li>
+        <li><strong>100M+</strong><span>streams</span></li>
+        <li><strong>Silver</strong><span>UK certified</span></li>
+              </ul>
+      <ul class="muso-credits">
+        <li><img class="muso-art" src="/assets/images/credits/sweet-talk.jpg" width="60" height="60" alt="" loading="lazy"><span class="muso-track"><b>Sweet Talk</b><small>Chrissy Meechan · 2026</small><span class="muso-tags"><span class="muso-tag">Producer</span><span class="muso-tag">Mixing</span></span></span></li>
+        <li><img class="muso-art" src="/assets/images/credits/the-way-you-love-me.jpg" width="60" height="60" alt="" loading="lazy"><span class="muso-track"><b>The Way You Love Me</b><small>Pink Panda, Chrissy Meechan, Marco Nobel · 2026</small><span class="muso-tags"><span class="muso-tag">Producer</span><span class="muso-tag">Mixing</span></span></span></li>
+        <li><img class="muso-art" src="/assets/images/credits/good-love.jpg" width="60" height="60" alt="" loading="lazy"><span class="muso-track"><b>Good Love</b><small>Chrissy Meechan, Rafiella · 2026</small><span class="muso-tags"><span class="muso-tag">Co-Producer</span><span class="muso-tag">Mixing</span><span class="muso-tag">Mastering</span></span></span></li>
+        <li><img class="muso-art" src="/assets/images/credits/the-baddest.jpg" width="60" height="60" alt="" loading="lazy"><span class="muso-track"><b>The Baddest</b><small>DJ YUKI · 2026</small><span class="muso-tags"><span class="muso-tag">Co-Producer</span><span class="muso-tag">Mixing</span><span class="muso-tag">Mastering</span></span></span></li>
+        <li><img class="muso-art" src="/assets/images/credits/genie-in-a-bottle.jpg" width="60" height="60" alt="" loading="lazy"><span class="muso-track"><b>Genie in a Bottle</b><small>AZ2A, Keepin It Heale · 2020</small><span class="muso-tags"><span class="muso-tag">Composer</span><span class="muso-tag">Producer</span><span class="muso-tag">Mixing</span></span></span></li>
+        <li><img class="muso-art" src="/assets/images/credits/holding-on.jpg" width="60" height="60" alt="" loading="lazy"><span class="muso-track"><b>Holding On</b><small>Harry Bolton · 2019</small><span class="muso-tags"><span class="muso-tag">Mastering</span></span></span></li>
+      </ul>
+      <span class="muso-more">View all verified credits on Muso <span aria-hidden="true">&#8594;</span></span>
+    </a>
 
     <figure class="work-media" data-reveal data-parallax>
       <video muted loop playsinline preload="auto"
@@ -1580,9 +1635,6 @@
     </figure>
   </div>
 
-  <a href="https://muso.ai/profile/3d8a2caf-c17b-4d32-996d-e0e7f318cc7c" class="work-spotify-link" target="_blank" rel="noopener noreferrer" data-reveal>
-    View all credits on Muso <span aria-hidden="true">&#8594;</span>
-  </a>
 </section>
 
 
