@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Shop — Dan Heale</title>
+  <meta name="description" content="Logic Pro vocal chains, sample packs and mixing templates from Dan Heale, ghost producer and mixing engineer with 100M+ streams.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://danheale.com/shop">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danheale.com/shop">
+  <meta property="og:title" content="Shop — Dan Heale">
+  <meta property="og:description" content="Logic Pro vocal chains, sample packs and mixing templates.">
+  <meta property="og:image" content="https://www.danheale.com/images/og-default.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shop — Dan Heale">
+  <meta name="twitter:description" content="Logic Pro vocal chains, sample packs and mixing templates.">
+  <meta name="twitter:image" content="https://www.danheale.com/images/og-default.jpg">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/shared.css">
+  <style>
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ─── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(var(--bg-rgb), 0.9);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s ease;
+    }
+
+    nav.scrolled { padding-top: 14px; padding-bottom: 14px; }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--accent); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .form-field input:focus-visible,
+    .form-field select:focus-visible,
+    .form-field textarea:focus-visible { outline: none; }
+
+    .nav-cta {
+      padding: 10px 24px;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      height: 1px;
+      background: var(--text);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .nav-mobile-menu {
+      display: none;
+      position: fixed;
+      top: 57px;
+      left: 0; right: 0;
+      background: rgba(var(--bg-rgb), 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+      z-index: 99;
+      flex-direction: column;
+    }
+
+    .nav-mobile-menu.open { display: flex; }
+
+    .nav-mobile-menu a {
+      display: block;
+      padding: 16px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.3s ease;
+    }
+
+    .nav-mobile-menu a:last-child { border-bottom: none; }
+    .nav-mobile-menu a:hover { color: var(--accent); }
+
+    .nav-mobile-menu .nav-cta {
+      margin-top: 20px;
+      display: inline-block;
+      text-align: center;
+      padding: 14px 24px;
+      color: var(--bg);
+      border-bottom: none;
+    }
+
+    /* ─── HERO ──────────────────────────────────────────── */
+    /* Shorter than the other pages' heroes: most visitors arrive from
+       Instagram on a phone, so the prices should be close to the fold. */
+    .hero {
+      min-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 64px 80px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: var(--bg) url('/assets/images/gear-detail.jpg') center / cover no-repeat;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+    }
+
+    .hero-tint {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(var(--bg-rgb), 0.88) 0%, rgba(var(--bg-rgb), 0.6) 55%, rgba(var(--bg-rgb), 0.4) 100%),
+        linear-gradient(180deg, rgba(var(--bg-rgb), 0.4) 0%, rgba(var(--bg-rgb), 0.4) 60%, rgba(var(--bg-rgb), 0.96) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 60%; height: 100%;
+      background: radial-gradient(ellipse at 80% 30%, var(--accent-glow) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 88px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 28px;
+      max-width: 900px;
+    }
+
+    .hero h1 em { font-style: normal; color: var(--accent); display: block; margin-top: 8px; }
+
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-mid);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ─── SECTION SHARED ────────────────────────────────── */
+    section { scroll-margin-top: 80px; }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+
+
+    /* ─── SHOP ──────────────────────────────────────────── */
+    .shop-section { padding: 80px 64px 40px; border-top: 1px solid var(--border); }
+    .shop-section:last-of-type { padding-bottom: 100px; }
+
+    .shop-intro {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 560px;
+      margin: -24px 0 36px;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      perspective: 1100px;
+    }
+
+    .shop-grid--chains { grid-template-columns: repeat(4, 1fr); }
+
+    .product-card {
+      --glow-x: 50%;
+      --glow-y: 50%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.35s ease, filter 0.4s ease;
+    }
+
+    .product-card:hover { border-color: rgba(var(--accent-rgb), 0.32); }
+
+    .product-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(circle at var(--glow-x) var(--glow-y),
+        rgba(var(--accent-rgb), 0.16), rgba(var(--accent-2-rgb), 0.06) 45%, transparent 70%);
+    }
+
+    .product-card.tilt-active::after { opacity: 1; }
+    .product-card.tilt-settling { transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.52s ease, border-color 0.35s ease; }
+
+    @media (hover: none) {
+      .product-card:active { transform: scale(0.98); }
+    }
+
+    .product-img {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-subtle);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .product-img .img-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .product-info { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+
+    .product-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .product-info h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .product-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .product-buy {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    /* ─── COURSE WAITLIST (same behaviour as the old homepage card) ── */
+    .waitlist-trigger {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      text-align: left;
+      transition: opacity 0.2s ease;
+    }
+    .waitlist-trigger:hover { opacity: 0.7; }
+
+    .waitlist-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+    .waitlist-form {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .waitlist-form.is-open { opacity: 1; transform: translateY(0); }
+
+    .waitlist-fields { display: flex; flex-direction: column; gap: 10px; }
+
+    .waitlist-input {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      font: 400 14px 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+    .waitlist-input::placeholder { color: var(--text-dim); }
+    .waitlist-input:focus { border-color: var(--accent); }
+
+    .waitlist-btn {
+      padding: 12px 18px;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .waitlist-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .waitlist-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .waitlist-success { display: none; font-size: 13px; color: var(--accent); }
+
+    /* ─── FOOTER ────────────────────────────────────────── */
+    footer {
+      padding: 48px 64px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left { font-size: 13px; color: var(--text-dim); }
+
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ANIMATION ────────────────────────────────── */
+    @keyframes hero-fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-animate {
+      opacity: 0;
+      animation: hero-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero > .hero-animate:nth-child(1) { animation-delay: 0.15s; }
+    .hero > .hero-animate:nth-child(2) { animation-delay: 0.30s; }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────── */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── GSAP SCROLL REVEAL (js/motion.js, same as the homepage) ── */
+    /* Hidden only while <html class="js">; motion.js removes that class if it cannot run. */
+    .js [data-reveal],
+    .js [data-reveal-group] > * {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-reveal],
+      .js [data-reveal-group] > * { opacity: 1; visibility: visible; }
+    }
+
+    /* ─── GRAIN TEXTURE ─────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 300px 300px;
+    }
+
+
+    /* ─── REDUCED MOTION ────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-animate { opacity: 1; animation: none; }
+      .nav-cta, .waitlist-btn { transition: none; }
+      body::after { display: none; }
+    }
+
+    /* ─── TABLET ────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .shop-grid--chains { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ─── MOBILE ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero { min-height: 0; padding: 120px 24px 48px; }
+      .shop-section { padding: 56px 24px 28px; }
+      .shop-section:last-of-type { padding-bottom: 72px; }
+      .shop-grid, .shop-grid--chains { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .product-info { padding: 16px 14px 18px; }
+      .product-info h3 { font-size: 19px; }
+      .product-info p { font-size: 12px; }
+
+      footer {
+        padding: 32px 24px;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: clamp(40px, 11vw, 56px); }
+      .hero-sub { font-size: 15px; }
+      .section-title { font-size: 32px; margin-bottom: 28px; }
+      .shop-intro { margin-top: -16px; }
+      .shop-grid { grid-template-columns: 1fr; }
+      .shop-grid--chains { grid-template-columns: repeat(2, 1fr); }
+      .shop-grid--chains .product-info p { display: none; }
+      .shop-grid--chains .product-tag { font-size: 9px; letter-spacing: 0.08em; }
+    }
+
+  </style>
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-370PNJD2Z2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-370PNJD2Z2');
+  </script>
+</head>
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────────────── -->
+<nav id="nav" role="banner">
+  <a href="/" class="nav-logo" aria-label="Dan Heale — home"><img src="/images/logo-white.png" alt="Dan Heale" height="34" style="width:auto;display:block;"></a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#reviews">Reviews</a></li>
+    <li><a href="/shop" aria-current="page">Shop</a></li>
+    <li><a href="/vocals">Vocal Mixing</a></li>
+    <li><a href="/suno-reproduction" style="color:var(--accent)">Suno Reproduction</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="currency-toggle" data-currency-toggle role="group" aria-label="Currency">
+      <button type="button" data-currency="GBP" aria-pressed="true" aria-label="Show prices in pounds">£</button>
+      <button type="button" data-currency="USD" aria-pressed="false" aria-label="Show prices in dollars">$</button>
+    </div>
+
+    <a href="/#contact" class="nav-cta">Get a quote</a>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <a href="/#services">Services</a>
+  <a href="/#about">About</a>
+  <a href="/#reviews">Reviews</a>
+  <a href="/shop" aria-current="page">Shop</a>
+  <a href="/vocals">Vocal Mixing</a>
+  <a href="/suno-reproduction" style="color:var(--accent)">Suno Reproduction</a>
+  <a href="/#contact" class="nav-cta">Get a quote</a>
+</div>
+
+
+<main>
+
+<!-- ─── HERO ──────────────────────────────────────────────── -->
+<section class="hero" aria-label="Shop">
+  <h1 class="hero-animate">Shop<em>the same tools I use on client sessions.</em></h1>
+
+  <p class="hero-sub hero-animate">Vocal chains, sample packs and templates. Drag them in and get on with it.</p>
+
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-image"
+      src="/assets/images/controller-detail.jpg"
+      alt="" decoding="async" fetchpriority="high">
+    <div class="hero-tint"></div>
+  </div>
+</section>
+
+
+<!-- ─── VOCAL CHAINS ──────────────────────────────────────── -->
+<!-- Product links still go to Gumroad. When switching to Stripe, swap each
+     href for that product's payment link. Prices: data-price="chain" in
+     /js/currency.js. -->
+<section class="shop-section" id="vocal-chains" aria-labelledby="chains-heading">
+  <h2 class="section-title" id="chains-heading" data-reveal>Vocal chains</h2>
+  <p class="shop-intro" data-reveal>Logic Pro channel strip presets with plain-English instructions. Drop one on your vocal and it works.</p>
+
+  <div class="shop-grid shop-grid--chains" data-reveal-group>
+    <!-- Swap href to the Stripe payment link when moving off Gumroad. -->
+    <a href="https://danhealemusic.gumroad.com/l/billie-eilish" class="product-card" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="https://public-files.gumroad.com/lfifnobalvvxvy9yudwxydggkctn" alt="Billie Eilish Horror Vocal Chain artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Logic Pro &middot; Vocal Chain</div>
+        <h3>Billie Eilish Horror Vocal Chain</h3>
+        <p>Melodyne, Auto-Tune, a vocal manipulator, compression, EQ and reverb. Dark, eerie, horror-movie vocals.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="chain">£4</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Swap href to the Stripe payment link when moving off Gumroad. -->
+    <a href="https://danhealemusic.gumroad.com/l/sabrina-vocal-chain" class="product-card" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="https://public-files.gumroad.com/m4yttnje0gz9xy36tvt9x8g1d1p0" alt="Sabrina Carpenter Style Vocal Chain artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Logic Pro &middot; Vocal Chain</div>
+        <h3>Sabrina Carpenter Style Vocal Chain</h3>
+        <p>De-esser, Melodyne, Auto-Tune, compression, saturation and EQ, tuned for that bright, polished pop sound.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="chain">£4</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Swap href to the Stripe payment link when moving off Gumroad. -->
+    <a href="https://danhealemusic.gumroad.com/l/charlie-puth" class="product-card" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="https://public-files.gumroad.com/djq6m6qxa729gb06weptw5s6um3a" alt="Charlie Puth Style Vocal Chain artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Logic Pro &middot; Vocal Chain</div>
+        <h3>Charlie Puth Style Vocal Chain</h3>
+        <p>De-esser, Melodyne, Auto-Tune, Fresh Air, saturation and EQ. Clean, airy and upfront.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="chain">£4</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Swap href to the Stripe payment link when moving off Gumroad. -->
+    <a href="https://danhealemusic.gumroad.com/l/lil-nas-x" class="product-card" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="https://public-files.gumroad.com/8wxrpddwc2t3xndkxrs5hhzigsri" alt="Lil Nas X Style Vocal Chain artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Logic Pro &middot; Vocal Chain</div>
+        <h3>Lil Nas X Style Vocal Chain</h3>
+        <p>De-esser, Melodyne, Auto-Tune, Fresh Air, saturation and EQ for a crisp, modern rap-pop vocal.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="chain">£4</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Swap href to the Stripe payment link when moving off Gumroad. -->
+    <a href="https://danhealemusic.gumroad.com/l/anne-marie" class="product-card" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="https://public-files.gumroad.com/fqlrkuch0ga32wub3dh8ef5g31xa" alt="Anne Marie Style Vocal Chain artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Logic Pro &middot; Vocal Chain</div>
+        <h3>Anne Marie Style Vocal Chain</h3>
+        <p>Melodyne, Auto-Tune, compression, saturation, de-esser and EQ for a warm, confident pop vocal.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="chain">£4</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Swap href to the Stripe payment link when moving off Gumroad. -->
+    <a href="https://danhealemusic.gumroad.com/l/luis-fonsi" class="product-card" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="https://public-files.gumroad.com/meaplp5bo09j8rvhhpdbxu6qfrbd" alt="Luis Fonsi Style Vocal Chain artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Logic Pro &middot; Vocal Chain</div>
+        <h3>Luis Fonsi Style Vocal Chain</h3>
+        <p>De-esser, Melodyne, Auto-Tune, compression, saturation and EQ, shaped for a smooth Latin-pop lead.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="chain">£4</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Swap href to the Stripe payment link when moving off Gumroad. -->
+    <a href="https://danhealemusic.gumroad.com/l/tate-vocal-chain" class="product-card" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="https://public-files.gumroad.com/thlq6kvr0msb0tqts4tw3engntkp" alt="UAD Vocal Chain (Free Plugins) artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Logic Pro &middot; Vocal Chain</div>
+        <h3>UAD Vocal Chain (Free Plugins)</h3>
+        <p>The six-plugin chain I use on client tracks, built only from free UAD plugins. Download guide included.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="chain">£4</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+
+<!-- ─── SAMPLE PACKS ──────────────────────────────────────── -->
+<section class="shop-section" id="sample-packs" aria-labelledby="packs-heading">
+  <h2 class="section-title" id="packs-heading" data-reveal>Sample packs</h2>
+
+  <div class="shop-grid" data-reveal-group>
+    <a href="https://danhealemusic.gumroad.com/l/uk-house-essentials-vol-1" class="product-card" data-price-label="essentials" aria-label="UK House Essentials Vol. 1 — Sample Pack — £20" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="/images/UK House Essentials Vol. 1 Thumbnail.png" alt="UK House Essentials Vol. 1 artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Sample Pack</div>
+        <h3>UK House Essentials Vol. 1</h3>
+        <p>150+ samples and 30+ Serum 2 presets built for commercial UK house music.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="essentials">£20</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+
+<!-- ─── TEMPLATES & COURSE ────────────────────────────────── -->
+<section class="shop-section" id="free" aria-labelledby="free-heading">
+  <h2 class="section-title" id="free-heading" data-reveal>Templates &amp; courses</h2>
+
+  <div class="shop-grid" data-reveal-group>
+    <a href="https://danhealemusic.gumroad.com/l/mixing-template" class="product-card" data-price-label="template" aria-label="Free Mixing Logic Pro Template — Free" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="/images/Mixing Template Artwork.png" alt="Free Mixing Template artwork" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Logic Pro Template</div>
+        <h3>Free Mixing Template</h3>
+        <p>A Logic Pro mixing template with pre-built summing stacks, vocal chains, sends and a mastering chain. Ready to use.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="template">Free</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+
+    <div class="product-card" aria-label="From DJ to Producer — Course — Waitlist open">
+      <div class="product-img">
+        <span class="img-label">Coming Soon</span>
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Course</div>
+        <h3>From DJ to Producer</h3>
+        <p>Everything I've learned in 10+ years of production, broken down step by step. Coming soon.</p>
+
+        <button class="waitlist-trigger" id="courseWaitlistTrigger" type="button">
+          Join the waitlist &#8594;
+        </button>
+
+        <form class="waitlist-form" id="courseWaitlistForm" novalidate>
+          <input type="text" name="website" class="waitlist-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="waitlist-fields">
+            <input type="text" name="firstName" class="waitlist-input" placeholder="Your name" required autocomplete="given-name">
+            <input type="email" name="email" class="waitlist-input" placeholder="your@email.com" required autocomplete="email">
+            <button type="submit" class="waitlist-btn">Join the waitlist &#8594;</button>
+          </div>
+        </form>
+
+        <p class="waitlist-success" id="courseWaitlistSuccess" role="status" aria-live="polite">
+          You're on the list.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ─── FOOTER ────────────────────────────────────────────── -->
+<footer role="contentinfo">
+  <div class="footer-left">&#169; 2026 Dan Heale. All rights reserved.</div>
+  <ul class="footer-links" role="list" aria-label="Social links">
+    <li><a href="https://www.instagram.com/prodbydanheale" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+    <li><a href="https://www.youtube.com/@danhealemusic" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+    <li><a href="https://open.spotify.com/playlist/3lEUOgRppfqjeRlIvy3B3h" rel="noopener noreferrer" target="_blank">Spotify</a></li>
+    <li><a href="https://www.tiktok.com/@prodbydanheale" rel="noopener noreferrer" target="_blank">TikTok</a></li>
+  </ul>
+</footer>
+
+
+<script>
+  // ── Nav: shrink on scroll + mobile menu ─────────────────
+  (function () {
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function () {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+    function setMenu(open) {
+      mobileMenu.classList.toggle('open', open);
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    hamburger.addEventListener('click', function () {
+      setMenu(!mobileMenu.classList.contains('open'));
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+
+    // ── GA4: which product gets clicked ───────────────────
+    document.querySelectorAll('a.product-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        if (typeof window.gtag !== 'function') return;
+        var title = card.querySelector('h3');
+        window.gtag('event', 'shop_product_click', {
+          product: title ? title.textContent : '',
+          link_url: card.href,
+          transport_type: 'beacon'
+        });
+      });
+    });
+
+    // ── Course waitlist form (moved from the homepage) ────
+    var courseTrigger = document.getElementById('courseWaitlistTrigger');
+    var courseForm = document.getElementById('courseWaitlistForm');
+    var courseSuccess = document.getElementById('courseWaitlistSuccess');
+
+    if (courseTrigger && courseForm) {
+      courseTrigger.addEventListener('click', function () {
+        courseTrigger.style.display = 'none';
+        courseForm.style.display = 'block';
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { courseForm.classList.add('is-open'); });
+        });
+      });
+
+      courseForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = courseForm.querySelector('.waitlist-btn');
+        var hp = courseForm.querySelector('[name="website"]').value;
+        var firstName = courseForm.querySelector('[name="firstName"]').value.trim();
+        var email = courseForm.querySelector('[name="email"]').value.trim();
+        if (!firstName || !email) return;
+
+        btn.disabled = true;
+        btn.textContent = 'Joining\u2026';
+
+        fetch('/api/course-waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ firstName: firstName, email: email, hp: hp })
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data.success) {
+            courseForm.style.display = 'none';
+            courseSuccess.style.display = 'block';
+          } else {
+            btn.disabled = false;
+            btn.innerHTML = 'Join the waitlist &#8594;';
+          }
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.innerHTML = 'Join the waitlist &#8594;';
+        });
+      });
+    }
+  })();
+</script>
+
+<script src="/js/currency.js" defer></script>
+<script src="/js/vendor/gsap.min.js" defer></script>
+<script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/js/motion.js" defer></script>
+<script src="/js/hero-scale.js" defer></script>
+<script src="/js/card-tilt.js" defer></script>
+
+</body>
+</html>
