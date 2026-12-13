@@ -18,7 +18,9 @@
     priority:  { GBP: 'From £2,500', USD: 'From $3,500' },
     essentials:{ GBP: '£20',         USD: '$25' },
     template:  { GBP: 'Free',        USD: 'Free' },
-    chain:     { GBP: '£4',          USD: '$5' },   // /shop vocal chains
+    // /shop vocal chains (match Gumroad: artist chains free, UAD chain £2)
+    chainFree: { GBP: 'Free',        USD: 'Free' },
+    chainUad:  { GBP: '£2',          USD: '$2.50' },
     // /vocals page
     vocalMix:     { GBP: '£80',       USD: '$105' },
     fullVocalMix: { GBP: '£150',      USD: '$200' },
