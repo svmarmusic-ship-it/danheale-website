@@ -18,6 +18,9 @@
     priority:  { GBP: 'From £2,500', USD: 'From $3,500' },
     essentials:{ GBP: '£20',         USD: '$25' },
     template:  { GBP: 'Free',        USD: 'Free' },
+    // /shop Logic templates (match Payhip)
+    vocalTemplate: { GBP: '£19',     USD: '$25' },
+    fullTemplate:  { GBP: '£45',     USD: '$60' },
     // /shop vocal chains (match Gumroad: artist chains free, UAD chain £2)
     chainFree: { GBP: 'Free',        USD: 'Free' },
     chainUad:  { GBP: '£2',          USD: '$2.50' },
@@ -33,6 +36,14 @@
     essentials: {
       GBP: 'UK House Essentials Vol. 1 — Sample Pack — £20',
       USD: 'UK House Essentials Vol. 1 — Sample Pack — $25'
+    },
+    vocalTemplate: {
+      GBP: 'Vocal Template — Logic Pro Template — £19',
+      USD: 'Vocal Template — Logic Pro Template — $25'
+    },
+    fullTemplate: {
+      GBP: 'Full Mixing Template — Logic Pro Template — £45',
+      USD: 'Full Mixing Template — Logic Pro Template — $60'
     },
     template: {
       GBP: 'Free Mixing Logic Pro Template — Free',
