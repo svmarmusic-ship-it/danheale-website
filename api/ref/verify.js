@@ -142,6 +142,13 @@ async function askPayhip(key, secret, info = {}) {
     if (typeof json.message === 'string') info.reply += ' msg:' + json.message.slice(0, 60);
     if ('data' in json) info.reply += ' data:' + (Array.isArray(json.data) ? 'array' : typeof json.data);
   }
+  // An unknown key (seen live, Dec 2026): HTTP 400 {"data": [], "error": ...}.
+  // Not what the docs say ("an empty response"), so both are treated as invalid.
+  if (r.status === 400 && json && typeof json === 'object' && 'error' in json
+      && (json.data == null || (Array.isArray(json.data) && json.data.length === 0))) {
+    console.log('REF verify: Payhip says no such key:', String(json.error?.message ?? json.error).slice(0, 80));
+    return 'invalid';
+  }
   const data = json && typeof json === 'object' ? json.data : undefined;
   if (data && typeof data === 'object' && !Array.isArray(data)) {
     if (typeof data.license_key === 'string' && data.license_key.toUpperCase() !== key.toUpperCase()) {
