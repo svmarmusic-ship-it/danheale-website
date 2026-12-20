@@ -102,7 +102,7 @@ function readKey(req) {
 // fails, you will receive an empty response." Anything that is neither (an
 // HTML error page, an odd status) is treated as "unavailable", never "invalid",
 // so a Payhip outage can't switch off anyone's licence.
-async function askPayhip(key, secret) {
+async function askPayhip(key, secret, info = {}) {
   let r;
   try {
     r = await fetch(`${PAYHIP_VERIFY}?license_key=${encodeURIComponent(key)}`, {
@@ -111,6 +111,7 @@ async function askPayhip(key, secret) {
     });
   } catch (err) {
     console.error('REF verify: Payhip unreachable:', err?.name || err);
+    info.reply = 'network ' + (err?.name || 'error');
     return 'unavailable';
   }
 
@@ -120,18 +121,22 @@ async function askPayhip(key, secret) {
   }
   if (r.status === 429 || r.status >= 500) {
     console.error('REF verify: Payhip HTTP %d', r.status);
+    info.reply = `HTTP ${r.status}`;
     return 'unavailable';
   }
 
   const text = (await r.text().catch(() => '')).trim();
+  info.reply = `HTTP ${r.status}`;
   if (!text) return r.status < 300 || r.status === 404 ? 'invalid' : 'unavailable';
 
   let json;
   try { json = JSON.parse(text); } catch {
+    info.reply += ' non-JSON';
     console.error('REF verify: Payhip sent non-JSON (HTTP %d)', r.status);
     return 'unavailable';
   }
 
+  if (json && typeof json.code === 'string') info.reply += ' ' + json.code.slice(0, 40);
   const data = json && typeof json === 'object' ? json.data : undefined;
   if (data && typeof data === 'object' && !Array.isArray(data)) {
     if (typeof data.license_key === 'string' && data.license_key.toUpperCase() !== key.toUpperCase()) {
@@ -177,8 +182,11 @@ export default async function handler(req, res) {
     return send(res, 503, false, 'not_configured', MESSAGES.not_configured);
   }
 
-  const status = await askPayhip(key, secret);
-  console.log('REF verify: %s -> %s', mask(key), status);
+  const info = {};
+  const status = await askPayhip(key, secret, info);
+  console.log('REF verify: %s -> %s (%s)', mask(key), status, info.reply || '-');
+  // what Payhip answered (status number and error code only), to diagnose "unavailable"
+  if (status === 'unavailable' && info.reply) res.setHeader('X-Payhip-Reply', info.reply.replace(/[^\w .-]/g, ''));
 
   if (status === 'active') return send(res, 200, true, status, MESSAGES.active);
   if (status === 'invalid' || status === 'disabled') return send(res, 200, false, status, MESSAGES[status]);
