@@ -1353,6 +1353,9 @@
     .about:has(.about-media--portrait) { grid-template-columns: 1.35fr 1fr; gap: 72px; }
     .about-media--portrait { aspect-ratio: 4 / 5; width: 100%; max-width: 460px; justify-self: end; align-self: center; }
     .about-media--portrait img { position: absolute; inset: 0; height: 118%; object-position: center 30%; }
+    /* Square photo with the plaque near the left edge: show it whole, no parallax overscan. */
+    .about-media--square { aspect-ratio: 1 / 1; }
+    .about-media--square img { height: 100%; object-position: center; }
     @media (max-width: 760px) { .about:has(.about-media--portrait) { grid-template-columns: 1fr; gap: 48px; } .about-media--portrait { aspect-ratio: 1 / 1; max-width: 100%; justify-self: stretch; } }
 
     /* Muso credits card */
@@ -1596,9 +1599,9 @@
     <p class="about-credentials" data-reveal><strong>133 verified credits</strong> on Muso · <strong>100M+ streams</strong> · <strong>Top 40 in 15+ countries</strong> · <strong>UK Silver certified</strong> · <strong>5-star rated</strong> across 200+ projects</p>
   </div>
 
-  <figure class="about-media about-media--portrait" data-reveal data-parallax>
-    <img src="/assets/images/dan-studio-portrait.jpg" width="1200" height="1500" loading="lazy"
-      alt="Dan Heale in his studio, monitors and mixing setup behind him under violet light">
+  <figure class="about-media about-media--portrait about-media--square" data-reveal>
+    <img src="/assets/images/about-dan-plaque.jpg" width="1200" height="1200" loading="lazy"
+      alt="Dan Heale in his studio holding a Muso.ai plaque for 100,987,236 lifetime streams">
   </figure>
 </section>
 
