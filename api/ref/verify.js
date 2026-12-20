@@ -136,7 +136,12 @@ async function askPayhip(key, secret, info = {}) {
     return 'unavailable';
   }
 
-  if (json && typeof json.code === 'string') info.reply += ' ' + json.code.slice(0, 40);
+  if (json && typeof json === 'object') {
+    info.reply += ' keys:' + Object.keys(json).slice(0, 6).join(',');
+    if (typeof json.code === 'string') info.reply += ' code:' + json.code.slice(0, 40);
+    if (typeof json.message === 'string') info.reply += ' msg:' + json.message.slice(0, 60);
+    if ('data' in json) info.reply += ' data:' + (Array.isArray(json.data) ? 'array' : typeof json.data);
+  }
   const data = json && typeof json === 'object' ? json.data : undefined;
   if (data && typeof data === 'object' && !Array.isArray(data)) {
     if (typeof data.license_key === 'string' && data.license_key.toUpperCase() !== key.toUpperCase()) {
@@ -186,7 +191,7 @@ export default async function handler(req, res) {
   const status = await askPayhip(key, secret, info);
   console.log('REF verify: %s -> %s (%s)', mask(key), status, info.reply || '-');
   // what Payhip answered (status number and error code only), to diagnose "unavailable"
-  if (status === 'unavailable' && info.reply) res.setHeader('X-Payhip-Reply', info.reply.replace(/[^\w .-]/g, ''));
+  if (status === 'unavailable' && info.reply) res.setHeader('X-Payhip-Reply', info.reply.replace(/[^\w .,:-]/g, ''));
 
   if (status === 'active') return send(res, 200, true, status, MESSAGES.active);
   if (status === 'invalid' || status === 'disabled') return send(res, 200, false, status, MESSAGES[status]);
