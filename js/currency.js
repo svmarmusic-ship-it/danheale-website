@@ -21,6 +21,8 @@
     // /shop Logic templates (match Payhip; Payhip store charges in USD, so show $ for everyone)
     vocalTemplate: { GBP: '$25',     USD: '$25' },
     fullTemplate:  { GBP: '$60',     USD: '$60' },
+    // /shop plugins (match Payhip, USD for everyone)
+    ref:           { GBP: '$29',     USD: '$29' },
     // /shop vocal chains (match Gumroad: artist chains free, UAD chain £2)
     chainFree: { GBP: 'Free',        USD: 'Free' },
     chainUad:  { GBP: '£2',          USD: '$2.50' },
@@ -44,6 +46,10 @@
     fullTemplate: {
       GBP: 'Full Mixing Template — Logic Pro Template — $60',
       USD: 'Full Mixing Template — Logic Pro Template — $60'
+    },
+    ref: {
+      GBP: 'REF — Reference Plugin for Mac — $29',
+      USD: 'REF — Reference Plugin for Mac — $29'
     },
     template: {
       GBP: 'Free Mixing Logic Pro Template — Free',

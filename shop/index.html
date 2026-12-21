@@ -594,7 +594,15 @@
     <li><a href="/#services">Services</a></li>
     <li><a href="/#about">About</a></li>
     <li><a href="/#reviews">Reviews</a></li>
-    <li><a href="/shop" aria-current="page">Shop</a></li>
+    <li class="has-sub">
+      <a href="/shop" aria-current="page">Shop</a>
+      <ul class="nav-sub" role="list" aria-label="Shop categories">
+        <li><a href="/shop#vocal-chains">Vocal Chains</a></li>
+        <li><a href="/shop#templates">Templates &amp; Courses</a></li>
+        <li><a href="/shop#plugins">Plugins</a></li>
+        <li><a href="/shop#sample-packs">Sample Packs</a></li>
+      </ul>
+    </li>
     <li><a href="/vocals">Vocal Mixing</a></li>
     <li><a href="/suno-reproduction" style="color:var(--accent)">Suno Reproduction</a></li>
   </ul>
@@ -620,6 +628,10 @@
   <a href="/#about">About</a>
   <a href="/#reviews">Reviews</a>
   <a href="/shop" aria-current="page">Shop</a>
+  <a href="/shop#vocal-chains" class="nav-mobile-sub">Vocal Chains</a>
+  <a href="/shop#templates" class="nav-mobile-sub">Templates &amp; Courses</a>
+  <a href="/shop#plugins" class="nav-mobile-sub">Plugins</a>
+  <a href="/shop#sample-packs" class="nav-mobile-sub">Sample Packs</a>
   <a href="/vocals">Vocal Mixing</a>
   <a href="/suno-reproduction" style="color:var(--accent)">Suno Reproduction</a>
   <a href="/#contact" class="nav-cta">Get a quote</a>
@@ -632,7 +644,7 @@
 <section class="hero" aria-label="Shop">
   <h1 class="hero-animate">Shop<em>the same tools I use on client sessions.</em></h1>
 
-  <p class="hero-sub hero-animate">Vocal chains, sample packs and templates. Drag them in and get on with it.</p>
+  <p class="hero-sub hero-animate">Vocal chains, templates, plugins and sample packs. Drag them in and get on with it.</p>
 
   <div class="hero-media" aria-hidden="true">
     <img class="hero-image"
@@ -806,8 +818,8 @@
 
 
 <!-- ─── TEMPLATES & COURSE ────────────────────────────────── -->
-<section class="shop-section" id="free" aria-labelledby="free-heading">
-  <h2 class="section-title" id="free-heading" data-reveal>Templates &amp; courses</h2>
+<section class="shop-section" id="templates" aria-labelledby="templates-heading">
+  <h2 class="section-title" id="templates-heading" data-reveal>Templates &amp; courses</h2>
 
   <div class="shop-grid" data-reveal-group>
     <!-- Paid Logic templates live on Payhip. Prices: data-price="vocalTemplate" / "fullTemplate" in /js/currency.js — keep them matching Payhip. -->
@@ -870,6 +882,29 @@
   </div>
 </section>
 
+<!-- ─── PLUGINS ───────────────────────────────────────────── -->
+<section class="shop-section" id="plugins" aria-labelledby="plugins-heading">
+  <h2 class="section-title" id="plugins-heading" data-reveal>Plugins</h2>
+
+  <div class="shop-grid" data-reveal-group>
+    <!-- REF lives on Payhip (same page as danheale.com/ref). Price: data-price="ref" in /js/currency.js — keep it matching Payhip. -->
+    <a href="https://payhip.com/b/2MN86" class="product-card" data-price-label="ref" aria-label="REF — Reference Plugin for Mac — $29" target="_blank" rel="noopener noreferrer">
+      <div class="product-img">
+        <img src="/assets/images/shop/ref-plugin.jpg" alt="REF reference plugin interface" loading="lazy" decoding="async">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Plugin &middot; Mac &middot; AU / VST3</div>
+        <h3>REF</h3>
+        <p>Reference tracks inside your DAW, at matched loudness. Flip between your mix and the reference, solo stems, or pull audio straight from Spotify.</p>
+        <div class="product-foot">
+          <span class="product-price" data-price="ref">$29</span>
+          <span class="product-buy">Get it &#8594;</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
 </main>
 
 
@@ -907,6 +942,22 @@
     mobileMenu.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { setMenu(false); });
     });
+
+    // ── Arriving on /shop#section from another page ───────
+    // ScrollTrigger's first refresh (on load) cancels the browser's smooth jump
+    // to the section, so finish it here, unless the visitor has already scrolled.
+    if (location.hash) {
+      var userMoved = false;
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+        window.addEventListener(type, function () { userMoved = true; }, { passive: true, once: true });
+      });
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var target = document.getElementById(location.hash.slice(1));
+          if (target && !userMoved) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }, 250);
+      });
+    }
 
     // ── GA4: which product gets clicked ───────────────────
     document.querySelectorAll('a.product-card').forEach(function (card) {

@@ -70,3 +70,54 @@
   nav .nav-links { gap: 20px; }
   nav .nav-actions { gap: 12px; }
 }
+
+/* ─── Shop dropdown ─────────────────────────────────────
+   Opens on hover, or on keyboard focus. "Shop" itself still links to /shop.
+   :focus-visible (not :focus-within) so it closes after a mouse click.
+   The padding-top bridges the gap so the menu doesn't close on the way down. */
+.has-sub { position: relative; }
+
+.has-sub > a::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.nav-sub {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  padding-top: 14px;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.has-sub:hover .nav-sub { opacity: 1; visibility: visible; transform: none; }
+.has-sub:has(:focus-visible) .nav-sub { opacity: 1; visibility: visible; transform: none; }
+
+.nav-sub li {
+  background: var(--bg-elevated);
+  border: solid var(--border-hover);
+  border-width: 0 1px;
+}
+.nav-sub li:first-child { border-top-width: 1px; padding-top: 8px; }
+.nav-sub li:last-child { border-bottom-width: 1px; padding-bottom: 8px; }
+
+nav .nav-sub a { display: block; padding: 10px 32px 10px 20px; }
+nav .nav-sub a:hover, nav .nav-sub a:focus-visible { background: var(--accent-dim); color: var(--text); }
+
+/* Mobile drawer: categories indented under Shop */
+.nav-mobile-menu { max-height: calc(100vh - 57px); max-height: calc(100dvh - 57px); overflow-y: auto; }
+.nav-mobile-menu a.nav-mobile-sub { padding: 12px 0 12px 20px; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-sub { transition: none; }
+}
