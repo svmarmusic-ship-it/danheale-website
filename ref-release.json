@@ -1,0 +1,5 @@
+{
+  "version": "1.0.1",
+  "notes": "Fixes APP mode with an audio interface as your Mac's sound output, and a rare crash when closing REF while stems were being prepared.",
+  "windowsVersion": ""
+}
