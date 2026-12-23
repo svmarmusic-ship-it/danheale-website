@@ -1,6 +1,6 @@
 // GET /ref/download (rewritten here by vercel.json): sends the visitor to the
-// latest installer. Windows visitors get the Windows installer once
-// "windowsVersion" is set in ref-release.json; ?os=mac / ?os=windows choose.
+// latest installer. Windows visitors get the Windows installer once the
+// "windows" "version" is set in ref-release.json; ?os=mac / ?os=windows choose.
 import { readRelease } from './_release.js';
 
 export default function handler(req, res) {
@@ -27,7 +27,7 @@ export default function handler(req, res) {
       + '<p>REF for Windows is coming soon.</p>'
       + '<p><a style="color:#9d86ff" href="/ref/download?os=mac">Download REF for Mac</a></p></body>');
   }
-  const target = wantsWindows ? r.windows : r.mac;
+  const target = wantsWindows ? r.windows.file : r.mac.file;
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Location', target);
   return res.status(302).end();
