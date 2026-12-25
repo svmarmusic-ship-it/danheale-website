@@ -477,6 +477,56 @@
       background: var(--bg);
     }
 
+    /* REF strip: one slim full-width link between the intro and Services. */
+    .ref-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 26px 64px;
+      position: relative;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .ref-strip::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 64px; right: 64px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .ref-strip-title {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+      transition: color 0.3s ease;
+    }
+
+    .ref-strip-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+
+    .ref-strip-go {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .ref-strip-go .arrow { display: inline-block; transition: transform 0.3s ease; }
+    .ref-strip:hover .ref-strip-title,
+    .ref-strip:focus-visible .ref-strip-title { color: var(--accent); }
+    .ref-strip:hover .ref-strip-go .arrow { transform: translateX(4px); }
+
     /* Dimmed cinemagraph backdrop: a fader/knob macro, barely-there behind the list. */
     .services-media {
       position: absolute;
@@ -1178,6 +1228,9 @@
       .stats-row { flex-direction: column; gap: 24px; }
       .stat-item::after { display: none !important; }
 
+      .ref-strip { padding: 22px 24px; }
+      .ref-strip::after { left: 24px; right: 24px; }
+
       .services { padding: 44px 24px; }
 
       .service-row {
@@ -1444,6 +1497,7 @@
         <li><a href="/shop#sample-packs">Sample Packs</a></li>
       </ul>
     </li>
+    <li><a href="/ref">REF</a></li>
     <li><a href="/vocals">Vocal Mixing</a></li>
     <li><a href="/suno-reproduction" style="color:var(--accent)">Suno Reproduction</a></li>
   </ul>
@@ -1474,6 +1528,7 @@
   <a href="/shop#templates" class="nav-mobile-sub">Templates &amp; Courses</a>
   <a href="/shop#plugins" class="nav-mobile-sub">Plugins</a>
   <a href="/shop#sample-packs" class="nav-mobile-sub">Sample Packs</a>
+  <a href="/ref">REF</a>
   <a href="/vocals">Vocal Mixing</a>
   <a href="/suno-reproduction" style="color:var(--accent)">Suno Reproduction</a>
   <a href="#contact" class="nav-cta">Get a quote</a>
@@ -1526,6 +1581,16 @@
     <div class="hero-tint"></div>
   </div>
 </section>
+
+
+<!-- ─── REF STRIP ────────────────────────────────────────── -->
+<a class="ref-strip" href="/ref">
+  <span>
+    <span class="ref-strip-title">REF, my reference plugin</span>
+    <span class="ref-strip-sub">Compare your mix to any track, then solo its drums, bass or vocals</span>
+  </span>
+  <span class="ref-strip-go">Hear it <span class="arrow" aria-hidden="true">&#8594;</span></span>
+</a>
 
 
 <!-- ─── SERVICES ─────────────────────────────────────────── -->
@@ -1795,7 +1860,8 @@
   <div class="footer-left">&#169; 2026 Dan Heale. All rights reserved.</div>
 
   <!-- SOCIAL LINKS: Replace each href="#" with your real profile URLs -->
-  <ul class="footer-links" role="list" aria-label="Social links">
+  <ul class="footer-links" role="list" aria-label="Footer links">
+    <li><a href="/check">Free mix checker</a></li>
     <li><a href="https://www.instagram.com/prodbydanheale" rel="noopener noreferrer" target="_blank">Instagram</a></li>
     <li><a href="https://www.youtube.com/@danhealemusic" rel="noopener noreferrer" target="_blank">YouTube</a></li>
     <li><a href="https://open.spotify.com/playlist/3lEUOgRppfqjeRlIvy3B3h" rel="noopener noreferrer" target="_blank">Spotify</a></li>

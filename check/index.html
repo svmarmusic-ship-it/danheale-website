@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Mix Checker by Dan Heale</title>
+<meta name="description" content="Drop in your mix and a reference track. See what's different in plain English and flip between them at matched loudness. Free, and nothing gets uploaded.">
+<meta name="claude:search" content="Free mix checker for music producers. Choose your mix and a reference track, then see tone, loudness, stereo width and dynamics compared in plain English, with a loudness-matched A/B player. Files stay on your device.">
+<link rel="icon" href="/check/logo.png">
+<style>
+@font-face{font-family:Bebas;src:url(/check/bebas.woff2)}@font-face{font-family:DM;src:url(/check/dmsans.woff2);font-weight:100 1000}@font-face{font-family:Mono;src:url(/check/dmmono.woff2)}
+:root{color-scheme:dark;--bg:#0b0a10;--card:#14131b;--line:#2f2c3c;--ink:#f2f0f5;--dim:#a7a3b5;--v:#7c5cff;--l:#a08bff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.5 DM,system-ui,sans-serif;background:radial-gradient(700px 520px at 0 160px,#35207a 0,transparent 75%),radial-gradient(700px 520px at 100% 420px,#1c3a9c88 0,transparent 75%),var(--bg);min-height:100vh}
+.w{max-width:980px;margin:auto;padding-inline:20px}h1,h2{font-family:Bebas,Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-wrap:balance}h1{font-size:clamp(54px,8vw,92px)}h2{font-size:clamp(34px,5vw,48px)}p{margin:0;max-width:62ch}
+button,.btn{font:650 16px DM;min-height:48px;padding:0 24px;border-radius:12px;border:1px solid var(--line);background:#1b1925;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.go{background:var(--v);border-color:var(--v);color:#fff}.go:hover{background:#8d70ff}:focus-visible,.drop:focus-within{outline:3px solid var(--l);outline-offset:3px}
+nav{padding-block:18px}nav img{height:36px;display:block}.lead{font-size:19px;color:#d6d2e2;margin:18px 0 30px}
+.drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.drop{position:relative;border:2px dashed #4b4563;border-radius:16px;background:#14131bcc;min-height:150px;padding:22px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}.drop:hover,.drop.over{border-color:var(--v);background:#1c1830}.drop.ok{border-style:solid;border-color:var(--v)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.drop b{font:32px/1 Bebas}.drop span{color:var(--dim);font-size:15px;margin-top:8px;overflow-wrap:anywhere}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}#st{color:var(--l);min-height:26px;margin-top:14px}.priv{color:var(--dim);font-size:15px}
+#out{padding-top:64px}.f{list-style:none;padding:0;margin:26px 0 0}.f li{border-top:1px solid var(--line);padding:18px 0}.f b{font-size:20px;display:block}.f span{color:#c9c5d6}
+.play{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}.play p{flex:1 1 230px;color:var(--dim);font-size:15px}
+.ab{display:flex;border:1px solid var(--v);border-radius:99px;padding:4px;flex:0 1 260px}.ab button{flex:1;border:0;background:none;border-radius:99px;font:28px/1 Bebas;color:#8d88a0;padding:0}.ab [aria-pressed=true]{background:#302b48;color:#fff}
+#chart{display:block;width:100%;height:260px;margin-top:22px}.key{color:var(--dim);font-size:15px;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:22px}td,th{text-align:right;padding:12px 6px;border-top:1px solid var(--line);font-weight:400}th:first-child{text-align:left}td{font:16px Mono}thead th{color:var(--dim);font-size:15px;border:0}
+.cta{margin:72px 0;padding:36px;border-radius:20px;background:linear-gradient(120deg,#5a3fd6,#2f55d4)}.cta p{margin:14px 0 22px;font-size:18px}.cta .btn{background:#fff;color:#17132b;border:0}
+footer{color:var(--dim);font-size:15px;padding-block:0 40px}footer a{color:inherit}
+@media(max-width:640px){.drops{grid-template-columns:minmax(0,1fr)}.drop{min-height:112px}.cta{padding:26px 22px;margin-block:52px}#out{padding-top:48px}}
+</style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-370PNJD2Z2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-370PNJD2Z2');
+  </script>
+</head><body><div class="w">
+<nav><img src="/check/logo.png" alt="Dan Heale"></nav>
+<main><h1>What's your mix missing?</h1><p class="lead">Drop in your mix and a track you wish it sounded like. You'll see what's different and hear the two back to back, at the same loudness.</p>
+<div class="drops"><label class="drop" id="dA"><input type="file" accept="audio/*,.wav,.mp3,.flac,.aif,.aiff,.m4a" aria-label="Choose your mix"><b>Your mix</b><span>Choose a file or drop it here</span></label>
+<label class="drop" id="dB"><input type="file" accept="audio/*,.wav,.mp3,.flac,.aif,.aiff,.m4a" aria-label="Choose a reference track"><b>Reference</b><span>A finished track you like, in the same style</span></label></div>
+<div class="acts"><button class="go" id="go">Check my mix</button><button id="ex">Try it with an example</button></div>
+<p id="st" role="status"></p><p class="priv">Free, no sign-up. Your tracks stay on your device.</p>
+<section id="out" hidden><h2 id="hd" tabindex="-1"></h2><ul class="f" id="fx"></ul>
+<div class="play"><button class="go" id="pl">Play</button><div class="ab" role="group" aria-label="Which track you hear"><button id="a" aria-pressed="true">MIX</button><button id="b" aria-pressed="false">REF</button></div><p id="gm"></p></div>
+<div style="margin-top:56px"><h2>Tone</h2><canvas id="chart" role="img" aria-label="Difference in tone between your mix and the reference"></canvas><p class="key">Above the line, your mix has more of it than the reference. Below, it has less. Both are at the same loudness.</p></div>
+<table><thead><tr><th></th><th>Your mix</th><th>Reference</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="acts"><button id="cp">Copy my results</button><span id="cd" role="status" class="priv"></span></div>
+<div class="cta"><h2 id="ch">Now find out which part is doing it</h2><p id="cx"></p><a class="btn" href="https://danheale.com/ref">See REF</a></div></section></main>
+<footer>Made by Dan Heale, producer and mixing engineer. <a href="mailto:info@danheale.com">info@danheale.com</a></footer></div>
+<script>{
+const SHARE='danheale.com/check';
+const $=s=>document.querySelector(s),files={},wait=()=>new Promise(r=>setTimeout(r));
+let ctx,src=[],ga,gb,R,side='a',playing=false,busy=false,text='';
+const AC=()=>ctx||(ctx=new(window.AudioContext||webkitAudioContext)());
+/* lets sound play on an iPhone that's switched to silent */
+let un;const unmute=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!un){const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+ let s='';b.forEach(x=>s+=String.fromCharCode(x));un=new Audio('data:audio/wav;base64,'+btoa(s));un.loop=true}un.play().catch(()=>{})};
+const stop=()=>{un&&un.pause();src.forEach(s=>{try{s.stop()}catch(e){}});src=[];playing=false;$('#pl').textContent='Play'};
+function pick(k,f){if(!f)return;files[k]=f;const d=$('#d'+k);d.classList.add('ok');d.querySelector('span').textContent=f.name;$('#st').textContent=files.A&&files.B?'Both loaded. Press Check my mix.':''}
+for(const k of'AB'){const d=$('#d'+k),i=d.querySelector('input');i.onchange=()=>pick(k,i.files[0]);for(const e of['dragover','dragenter'])d.addEventListener(e,v=>{v.preventDefault();d.classList.add('over')});d.addEventListener('dragleave',()=>d.classList.remove('over'));d.addEventListener('drop',v=>{v.preventDefault();d.classList.remove('over');pick(k,v.dataTransfer.files[0])})}
+/* K-weighting for any sample rate (BS.1770) */
+function kw(sr){const c=(f,G,Q,shelf)=>{const K=Math.tan(Math.PI*f/sr);if(shelf){const V=10**(G/20),W=V**.4996667741545416,a=1+K/Q+K*K;return[(V+W*K/Q+K*K)/a,2*(K*K-V)/a,(V-W*K/Q+K*K)/a,2*(K*K-1)/a,(1-K/Q+K*K)/a]}const a=1+K/Q+K*K;return[1,-2,1,2*(K*K-1)/a,(1-K/Q+K*K)/a]};return[c(1681.974450955533,3.999843853973347,.7071752369554196,1),c(38.13547087602444,0,.5003270373238773)]}
+const db=x=>10*Math.log10(x+1e-15);
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+for(let l=2;l<=n;l<<=1){const h=l>>1,w=-2*Math.PI/l;for(let k=0;k<h;k++){const c=Math.cos(w*k),s=Math.sin(w*k);for(let i=k;i<n;i+=l){const j=i+h,x=re[j]*c-im[j]*s,y=re[j]*s+im[j]*c;re[j]=re[i]-x;im[j]=im[i]-y;re[i]+=x;im[i]+=y}}}}
+async function analyse(buf){const sr=buf.sampleRate,n=buf.length,L=buf.getChannelData(0),Rr=buf.numberOfChannels>1?buf.getChannelData(1):L,mono=buf.numberOfChannels<2;
+ if(n<sr*3)throw Error('short');
+ const hop=Math.round(sr*.1),H=Math.floor(n/hop),e=new Float64Array(H),[p,q]=kw(sr);let pk=0;
+ for(const x of[L,Rr]){let a=0,b=0,c=0,d=0;for(let h=0;h<H;h++){let s=0;for(let i=h*hop,z=i+hop;i<z;i++){const v=x[i];if(v>pk)pk=v;else if(-v>pk)pk=-v;const y=p[0]*v+a;a=p[1]*v-p[3]*y+b;b=p[2]*v-p[4]*y;const o=y+c;c=-2*y-q[3]*o+d;d=y-q[4]*o;s+=o*o}e[h]+=s/hop;if(h%600==599)await wait()}}
+ const bl=[];for(let h=0;h+4<=H;h++)bl.push((e[h]+e[h+1]+e[h+2]+e[h+3])/4);
+ const lk=x=>-.691+db(x),mean=a=>a.reduce((s,x)=>s+x,0)/a.length;let g=bl.filter(x=>lk(x)>-70);if(!g.length)throw Error('silent');const th=lk(mean(g))-10;g=g.filter(x=>lk(x)>th);const lufs=lk(mean(g));
+ /* loudest 15 seconds: this is what gets compared and looped */
+ const wl=Math.min(H,150);let s=0,best=0,bi=0;for(let h=0;h<H;h++){s+=e[h];if(h>=wl)s-=e[h-wl];if(h>=wl-1&&s>best*1.0005){best=s;bi=h-wl+1}}
+ const st=bi*hop,en=st+wl*hop,ll=lk(best/wl),N=8192,win=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N)),M=new Float64Array(N/2),S=new Float64Array(N/2),re=new Float64Array(N),im=new Float64Array(N);
+ let c=0;for(let o=st;o+N<=en;o+=N/2){for(let i=0;i<N;i++){re[i]=(L[o+i]+Rr[o+i])*.5*win[i];im[i]=(L[o+i]-Rr[o+i])*.5*win[i]}fft(re,im);
+  for(let k=1;k<N/2;k++){const j=N-k,ar=(re[k]+re[j])/2,ai=(im[k]-im[j])/2,br=(im[k]+im[j])/2,bi2=(re[j]-re[k])/2;M[k]+=ar*ar+ai*ai;S[k]+=br*br+bi2*bi2}if(++c%30==0)await wait()}
+ const band=(lo,hi,X)=>{let t=0;for(let k=Math.max(1,Math.round(lo*N/sr));k<Math.min(N/2,Math.max(Math.round(hi*N/sr),Math.round(lo*N/sr)+1));k++)t+=X?X[k]:M[k]+S[k];return t};
+ let pp=0;for(let i=st;i<en;i++){const v=Math.max(Math.abs(L[i]),Math.abs(Rr[i]));if(v>pp)pp=v}
+ const w=(lo,hi)=>{const m=band(lo,hi,M),d=band(lo,hi,S);return 100*d/(m+d+1e-15)};
+ return{lufs,ll,peak:20*Math.log10(pk+1e-9),punch:20*Math.log10(pp+1e-9)-ll,wide:w(250,12000),lowside:w(20,120),mono,st:st/sr,en:en/sr,band,buf}}
+const B=[['Sub',20,60,'sub','Check the bass level and how long the kick rings.'],['Bass',60,200,'bass','Check your kick and bass levels against each other first.'],['Low mids',200,500,'low mids','This is where mud lives. Look at the bottom of your synths, vocals and pads.'],['Mids',500,2000,'mids','Usually the lead, vocal or snare level.'],['Upper mids',2000,6000,'upper mids','This is bite and presence: vocals, claps, leads.'],['Highs',6000,16000,'highs','This is hats, air and sparkle.']];
+const f1=x=>(Math.round(Math.abs(x)*10)/10).toFixed(1),sg=x=>x.toFixed(1).replace('-','−');
+function find(a,b){const o=[];const D=B.map(([n,l,h,w,t])=>{const d=db(a.band(l,h))-a.ll-(db(b.band(l,h))-b.ll);if(Math.abs(d)>=1.5)o.push([Math.abs(d),`${n}: ${f1(d)} dB ${d>0?'louder':'quieter'} than the reference`,t,w,d]);return d});
+ const p=a.punch-b.punch;if(Math.abs(p)>=1.5)o.push([Math.abs(p)*.8,p<0?`Your peaks are ${f1(p)} dB flatter`:`Your peaks stick out ${f1(p)} dB more`,p<0?'Your limiter or bus compression could be squashing the drums.':'The reference is more controlled. That can be compression, clipping or limiting, and a master will close some of the gap.']);
+ const w=a.wide-b.wide;if(a.mono&&!b.mono)o.push([4,'Your mix is mono','The reference is stereo. Check your export settings.']);else if(Math.abs(w)>=4)o.push([Math.abs(w)/4,w<0?'Your mix is narrower':'Your mix is wider',w<0?'Try spreading the pads, backing vocals or effects, and leave the lead in the middle.':'Check it in mono and make sure nothing important disappears.']);
+ if(a.lowside>8&&a.lowside>b.lowside+4)o.push([3,'Your low end is spread out in stereo','Below about 120 Hz, keep it in the middle so it hits on big systems.']);
+ const l=a.lufs-b.lufs;o.sort((x,y)=>y[0]-x[0]);return{o:o.slice(0,5),D,l}}
+function chart(){if(!R)return;const c=$('#chart'),d=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);const mx=12,mid=(H-34)/2,X=f=>46+Math.log(f/25)/Math.log(16000/25)*(W-46),Y=v=>mid-Math.max(-mx,Math.min(mx,v))/mx*(mid-6);
+ x.strokeStyle='#2f2c3c';x.fillStyle='#a7a3b5';x.font='13px DM';for(const v of[-6,0,6]){x.lineWidth=v?1:2;x.beginPath();x.moveTo(0,Y(v));x.lineTo(W,Y(v));x.stroke();if(v)x.fillText((v>0?'+':'−')+'6 dB',0,Y(v)-5)}
+ for(const[f,t]of[[50,'50'],[200,'200'],[1000,'1k'],[5000,'5k'],[12000,'12k']]){x.textAlign='center';x.fillText(t,X(f),H-6)}
+ const P=[];for(let f=28;f<=15000;f*=2**(1/6)){const l=f/2**.17,h=f*2**.17;P.push([X(f),Y(db(R.a.band(l,h))-R.a.ll-db(R.b.band(l,h))+R.b.ll)])}
+ x.beginPath();P.forEach((p,i)=>i?x.lineTo((P[i-1][0]+p[0])/2,(P[i-1][1]+p[1])/2):x.moveTo(...p));x.strokeStyle='#a08bff';x.lineWidth=3;x.stroke();x.lineTo(P.at(-1)[0],mid);x.lineTo(P[0][0],mid);x.closePath();x.fillStyle='#7c5cff33';x.fill()}
+const note=()=>{const g=R.a.ll-R.b.ll;$('#gm').textContent=Math.abs(g)<.5?'They were already about the same loudness.':`The ${g>0?'mix':'reference'} was ${f1(g)} dB louder here, so it's been turned down to match.`};
+const wait2=(t,s)=>{$(s).textContent=t};
+async function run(A,Bf){if(busy)return;busy=true;$('#go').disabled=$('#ex').disabled=true;stop();$('#out').hidden=true;try{AC().resume();const r={};for(const[k,f,n]of[['a',A,'your mix'],['b',Bf,'the reference']]){wait2(`Listening to ${n}…`,'#st');await new Promise(z=>setTimeout(z,40));let bf;try{bf=await ctx.decodeAudioData(await f.arrayBuffer())}catch(e){throw Error(`This browser couldn't open ${n}. Try a WAV or MP3.`)}
+  try{r[k]=await analyse(bf)}catch(e){throw Error(e.message=='short'?`Pick a longer file for ${n}. It needs at least 3 seconds.`:e.message=='silent'?`There's no sound in ${n}.`:`Something went wrong reading ${n}. Try a WAV or MP3.`)}}
+  R=r;show();$('#st').textContent=''}catch(e){$('#st').textContent=e.message}busy=false;$('#go').disabled=$('#ex').disabled=false}
+function show(){const{o,l}=find(R.a,R.b),big=o.find(z=>z[3]);$('#out').hidden=false;
+ $('#hd').textContent=o.length?(o.length==1?'One thing stands out':'Start with these'):"You're very close";$('#fx').innerHTML='';
+ const items=o.length?o:[[0,'Nothing big stands out','Tone, width and dynamics are all close to the reference. Trust your ears from here.']];
+ for(const z of items){const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=z[1];s.textContent=z[2];li.append(b,s);$('#fx').append(li)}
+ $('#tb').innerHTML=[['Loudness (LUFS)',sg(R.a.lufs),sg(R.b.lufs)],['Peak (dB)',sg(R.a.peak),sg(R.b.peak)],['Peak above loudness (dB)',sg(R.a.punch),sg(R.b.punch)],['Stereo width',Math.round(R.a.wide)+'%',Math.round(R.b.wide)+'%']].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ $('#cx').textContent=(big?`Your ${big[3]} ${/s$/.test(big[3])?'are':'is'} too ${big[4]>0?'loud':'quiet'} next to this reference, but this page can't tell you which sound is causing it. `:'')+'My plugin REF splits your reference into drums, bass, vocals and the rest, inside your DAW, so you can compare one part at a time while you mix.';
+ text='My mix vs my reference:\n'+items.map(z=>'- '+z[1]).join('\n')+'\nChecked free at '+SHARE;note();side='a';ab();chart();$('#hd').focus({preventScroll:true});$('#out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+const ab=()=>{$('#a').setAttribute('aria-pressed',side=='a');$('#b').setAttribute('aria-pressed',side=='b');if(playing){const n=ctx.currentTime,m=Math.min(R.a.ll,R.b.ll),v=k=>10**((m-R[k].ll)/20);ga.gain.setTargetAtTime(side=='a'?v('a'):0,n,.01);gb.gain.setTargetAtTime(side=='b'?v('b'):0,n,.01)}};
+$('#pl').onclick=()=>{if(playing)return stop();unmute();AC().resume();const t=ctx.currentTime+.05;[ga,gb]=['a','b'].map(k=>{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=R[k].buf;s.loop=true;s.loopStart=R[k].st;s.loopEnd=R[k].en;g.gain.value=0;s.connect(g).connect(ctx.destination);s.start(t,R[k].st);src.push(s);return g});playing=true;$('#pl').textContent='Stop';ab()};
+$('#a').onclick=()=>{side='a';playing?ab():$('#pl').click()};$('#b').onclick=()=>{side='b';playing?ab():$('#pl').click()};
+$('#go').onclick=()=>files.A&&files.B?run(files.A,files.B):wait2(files.A?'Add a reference track too.':files.B?'Add your mix too.':'Add your mix and a reference track first.','#st');
+$('#ex').onclick=async()=>{wait2('Loading the example…','#st');try{const[x,y]=await Promise.all(['/check/example-mix.mp3','/check/example-reference.mp3'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()})));run(x,y)}catch(e){wait2("The example didn't load. Try your own files.",'#st')}};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('#cd').textContent='Copied'}catch(e){$('#cd').textContent="Your browser blocked copying."}};
+addEventListener('resize',chart);window.__R=()=>({a:{...R.a,buf:0,band:0},b:{...R.b,buf:0,band:0},f:find(R.a,R.b)});
+}</script></body></html>

@@ -3,13 +3,8 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/ref",
-      "destination": "https://payhip.com/b/2MN86",
-      "permanent": false
-    },
-    {
       "source": "/REF",
-      "destination": "https://payhip.com/b/2MN86",
+      "destination": "/ref",
       "permanent": false
     }
   ],
