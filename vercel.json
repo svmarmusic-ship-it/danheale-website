@@ -6,6 +6,16 @@
       "source": "/REF",
       "destination": "/ref",
       "permanent": false
+    },
+    {
+      "source": "/production",
+      "destination": "/shop#vocal-chains",
+      "permanent": false
+    },
+    {
+      "source": "/production/thank-you",
+      "destination": "/shop#vocal-chains",
+      "permanent": false
     }
   ],
   "rewrites": [
