@@ -1,0 +1,22 @@
+# Dan Heale
+
+> Producer, mixing engineer and DJ from Newcastle, UK. Over 100 million streams and more than 200 tracks delivered. Works with clients worldwide.
+
+## Services
+
+- [Ghost production, mixing and remixes](https://www.danheale.com/): full tracks from concept to master, with stems and full ownership
+- [Vocal mixing](https://www.danheale.com/vocals): from £80, with full song mix and master from £250
+- [Suno reproduction](https://www.danheale.com/suno-reproduction): rebuilds AI demos from scratch as human-made productions
+- [DJ bookings](https://www.danheale.com/dj): house and deep house, club nights, festivals and residencies
+
+## Products
+
+- [REF](https://www.danheale.com/ref): a reference plugin for Mac with a built-in stem splitter, in AU and VST3
+- [Shop](https://www.danheale.com/shop): Logic Pro vocal chains, mixing templates and sample packs
+- [Free mix checker](https://www.danheale.com/check): compares a mix with a reference track in the browser, with nothing uploaded
+
+## Contact
+
+- Email: info@danheale.com
+- Instagram: https://www.instagram.com/prodbydanheale
+- YouTube: https://www.youtube.com/@danhealemusic

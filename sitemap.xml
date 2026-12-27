@@ -2,45 +2,52 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://danheale.com/</loc>
-    <lastmod>2026-04-06</lastmod>
+    <loc>https://www.danheale.com/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://danheale.com/dj/</loc>
-    <lastmod>2026-04-06</lastmod>
+    <loc>https://www.danheale.com/dj</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://danheale.com/vocals</loc>
-    <lastmod>2026-10-26</lastmod>
+    <loc>https://www.danheale.com/vocals</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://danheale.com/shop</loc>
-    <lastmod>2026-12-13</lastmod>
+    <loc>https://www.danheale.com/shop</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://danheale.com/ref</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://www.danheale.com/ref</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://danheale.com/check</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://www.danheale.com/check</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.danheale.com/suno-reproduction</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 
 </urlset>
