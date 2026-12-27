@@ -252,3 +252,13 @@ body .hero { border-bottom: 0; }
 .error-title { font: 600 26px/1.2 'DM Sans', sans-serif !important; letter-spacing: -.02em !important; }
 /* no shine sweeping across the buttons */
 :is(.cta-btn, .home-btn, .nav-cta, .form-submit, .pay-btn, .waitlist-btn, .ghost-btn):is(::before, ::after) { display: none !important; }
+
+/* No studio pictures. The hero is type only, and the verified credits take the homepage's glowing stage. */
+.pg-home .hero, .pg-suno .hero { padding-bottom: 56px; }
+.pg-home .ref-strip { border-top: 1px solid var(--line); }
+body.pg-home section.my-work { padding-block: 60px; background: radial-gradient(48% 70% at 12% 45%, #34207a 0, transparent 100%), radial-gradient(48% 70% at 90% 62%, #1d3da6 0, transparent 100%), #0a0910; border-block: 1px solid var(--line); }
+.my-work > .section-title { margin-bottom: 28px; text-align: center; }
+.work-grid { display: block; }
+.muso-card { max-width: none; box-shadow: 0 30px 80px #000a; }
+@media (min-width: 900px) { .muso-credits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 28px; } }
+@media (max-width: 760px) { body.pg-home section.my-work { padding: 40px 10px; } }
