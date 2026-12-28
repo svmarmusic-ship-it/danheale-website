@@ -18,11 +18,11 @@
     priority:  { GBP: 'From £2,500', USD: 'From $3,500' },
     essentials:{ GBP: '£20',         USD: '$25' },
     template:  { GBP: 'Free',        USD: 'Free' },
-    // /shop Logic templates (match Payhip; Payhip store charges in USD, so show $ for everyone)
-    vocalTemplate: { GBP: '$25',     USD: '$25' },
-    fullTemplate:  { GBP: '$60',     USD: '$60' },
-    // /shop plugins (match Payhip, USD for everyone)
-    ref:           { GBP: '$29',     USD: '$29' },
+    // /shop Payhip products. Payhip charges in USD, so the pound prices are approximate
+    // (rate 0.78, Dec 2026) and show the real dollar price in brackets. Update both together.
+    vocalTemplate: { GBP: 'About £20 ($25)', USD: '$25' },
+    fullTemplate:  { GBP: 'About £47 ($60)', USD: '$60' },
+    ref:           { GBP: 'About £23 ($29)', USD: '$29' },
     // /shop vocal chains (match Gumroad: artist chains free, UAD chain £2)
     chainFree: { GBP: 'Free',        USD: 'Free' },
     chainUad:  { GBP: '£2',          USD: '$2.50' },
@@ -40,15 +40,15 @@
       USD: 'UK House Essentials Vol. 1 — Sample Pack — $25'
     },
     vocalTemplate: {
-      GBP: 'Vocal Template — Logic Pro Template — $25',
+      GBP: 'Vocal Template — Logic Pro Template — About £20 ($25)',
       USD: 'Vocal Template — Logic Pro Template — $25'
     },
     fullTemplate: {
-      GBP: 'Full Mixing Template — Logic Pro Template — $60',
+      GBP: 'Full Mixing Template — Logic Pro Template — About £47 ($60)',
       USD: 'Full Mixing Template — Logic Pro Template — $60'
     },
     ref: {
-      GBP: 'REF — Reference Plugin for Mac and Windows — $29',
+      GBP: 'REF — Reference Plugin for Mac and Windows — About £23 ($29)',
       USD: 'REF — Reference Plugin for Mac and Windows — $29'
     },
     template: {
