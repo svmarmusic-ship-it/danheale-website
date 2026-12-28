@@ -50,7 +50,7 @@ footer{color:var(--dim);font-size:15px;padding-block:0 40px}footer a{color:inher
 <table><thead><tr><th></th><th>Your mix</th><th>Reference</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="acts"><button id="cp">Copy my results</button><span id="cd" role="status" class="priv"></span></div>
 <div class="cta"><h2 id="ch">Now find out which part is doing it</h2><p id="cx"></p><a class="btn" href="/ref">See REF</a></div></section></main>
-<footer>Made by Dan Heale, producer and mixing engineer. <a href="mailto:info@danheale.com">info@danheale.com</a></footer></div>
+<footer>Made by Dan Heale, producer and mixing engineer. <a href="/ref">REF plugin, on Mac and Windows</a>. <a href="mailto:info@danheale.com">info@danheale.com</a></footer></div>
 <script>{
 const SHARE='danheale.com/check';
 const $=s=>document.querySelector(s),files={},wait=()=>new Promise(r=>setTimeout(r));
@@ -105,7 +105,7 @@ function show(){const{o,l}=find(R.a,R.b),big=o.find(z=>z[3]);$('#out').hidden=fa
  const items=o.length?o:[[0,'Nothing big stands out','Tone, width and dynamics are all close to the reference. Trust your ears from here.']];
  for(const z of items){const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=z[1];s.textContent=z[2];li.append(b,s);$('#fx').append(li)}
  $('#tb').innerHTML=[['Loudness (LUFS)',sg(R.a.lufs),sg(R.b.lufs)],['Peak (dB)',sg(R.a.peak),sg(R.b.peak)],['Peak above loudness (dB)',sg(R.a.punch),sg(R.b.punch)],['Stereo width',Math.round(R.a.wide)+'%',Math.round(R.b.wide)+'%']].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
- $('#cx').textContent=(big?`Your ${big[3]} ${/s$/.test(big[3])?'are':'is'} too ${big[4]>0?'loud':'quiet'} next to this reference, but this page can't tell you which sound is causing it. `:'')+'My plugin REF splits your reference into drums, bass, vocals and the rest, inside your DAW, so you can compare one part at a time while you mix.';
+ $('#cx').textContent=(big?`Your ${big[3]} ${/s$/.test(big[3])?'are':'is'} too ${big[4]>0?'loud':'quiet'} next to this reference, but this page can't tell you which sound is causing it. `:'')+'My plugin REF splits your reference into drums, bass, vocals and the rest, inside your DAW, so you can compare one part at a time while you mix. Available on Mac and Windows.';
  text='My mix vs my reference:\n'+items.map(z=>'- '+z[1]).join('\n')+'\nChecked free at '+SHARE;note();side='a';ab();chart();$('#hd').focus({preventScroll:true});$('#out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 const ab=()=>{$('#a').setAttribute('aria-pressed',side=='a');$('#b').setAttribute('aria-pressed',side=='b');if(playing){const n=ctx.currentTime,m=Math.min(R.a.ll,R.b.ll),v=k=>10**((m-R[k].ll)/20);ga.gain.setTargetAtTime(side=='a'?v('a'):0,n,.01);gb.gain.setTargetAtTime(side=='b'?v('b'):0,n,.01)}};
 $('#pl').onclick=()=>{if(playing)return stop();unmute();AC().resume();const t=ctx.currentTime+.05;[ga,gb]=['a','b'].map(k=>{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=R[k].buf;s.loop=true;s.loopStart=R[k].st;s.loopEnd=R[k].en;g.gain.value=0;s.connect(g).connect(ctx.destination);s.start(t,R[k].st);src.push(s);return g});playing=true;$('#pl').textContent='Stop';ab()};

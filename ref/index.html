@@ -2,11 +2,11 @@
 <title>REF: Reference Plugin with a Built-in Stem Splitter | Dan Heale</title>
 <meta name="robots" content="index, follow"><link rel="canonical" href="https://www.danheale.com/ref">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Dan Heale"><meta property="og:url" content="https://www.danheale.com/ref">
-<meta property="og:title" content="REF: Reference Plugin with a Built-in Stem Splitter"><meta property="og:description" content="Compare your mix to any track at matched loudness, then solo its drums, bass or vocals.">
+<meta property="og:title" content="REF: Reference Plugin with a Built-in Stem Splitter"><meta property="og:description" content="Compare your mix to any track at matched loudness, then solo its drums, bass or vocals. Available on Mac and Windows.">
 <meta property="og:image" content="https://www.danheale.com/ref/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The REF plugin comparing a mix with a reference track">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="REF: Reference Plugin with a Built-in Stem Splitter"><meta name="twitter:description" content="Compare your mix to any track at matched loudness, then solo its drums, bass or vocals."><meta name="twitter:image" content="https://www.danheale.com/ref/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="REF: Reference Plugin with a Built-in Stem Splitter"><meta name="twitter:description" content="Compare your mix to any track at matched loudness, then solo its drums, bass or vocals. Available on Mac and Windows."><meta name="twitter:image" content="https://www.danheale.com/ref/share.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "REF", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Windows", "description": "A reference plugin with a built-in stem splitter. Compare your mix to any track at matched loudness, then solo its drums, bass or vocals. AU and VST3.", "url": "https://www.danheale.com/ref", "image": "https://www.danheale.com/ref/share.jpg", "author": {"@type": "Person", "name": "Dan Heale", "url": "https://www.danheale.com/"}, "offers": {"@type": "Offer", "price": "29", "priceCurrency": "USD", "url": "https://www.danheale.com/ref"}}</script>
-<link rel="icon" href="/ref/logo.png"><meta name="description" content="REF is a reference plugin with a stem splitter built in. Compare your mix to any track at matched loudness, then solo its drums, bass or vocals.">
+<link rel="icon" href="/ref/logo.png"><meta name="description" content="REF is a reference plugin with a stem splitter built in. Compare your mix to any track at matched loudness, then solo its drums, bass or vocals. Available on Mac and Windows.">
 <meta name="claude:search" content="Product page for REF, a reference track audio plugin. A large working demo of the plugin plays in the page: switch between a mix and a reference, solo the drums, bass, vocals or other stem, or solo a frequency band. Dark, minimal page with price, features, specifications and common questions.">
 <style>
 @font-face{font-family:Bebas;src:url(/ref/bebas.woff2);font-display:swap}@font-face{font-family:DM;src:url(/ref/dmsans.woff2);font-weight:100 1000;font-display:swap}@font-face{font-family:Mono;src:url(/ref/dmmono.woff2);font-display:swap}
@@ -74,7 +74,7 @@ a{color:inherit}.w{max-width:1080px;margin:auto;padding-inline:20px}
 <details><summary>Why does Windows show a warning when I install it?</summary><p>Windows shows a blue "Windows protected your PC" screen for new apps it hasn't seen much of yet. Click More info, then Run anyway.</p></details>
 <details><summary>Will it change my mix?</summary><p>No. It only lets you listen. Switch back to MIX before you bounce.</p></details>
 <details><summary>Who made it?</summary><p>Dan Heale, a producer and mixing engineer from Newcastle, because referencing was a faff.</p></details></section>
-<section class="end" id="buy"><h2>Get REF</h2><p>Compare your mix to any track, one part at a time.</p><div class="deal" data-deal></div><div class="pay"><strong data-big></strong><a class="buy" href="https://payhip.com/b/2MN86">Get REF</a></div></section>
+<section class="end" id="buy"><h2>Get REF</h2><p>Compare your mix to any track, one part at a time. Available on Mac and Windows.</p><div class="deal" data-deal></div><div class="pay"><strong data-big></strong><a class="buy" href="https://payhip.com/b/2MN86">Get REF</a></div></section>
 <footer><div class="w"><span>REF by Dan Heale</span><a href="mailto:info@danheale.com">info@danheale.com</a></div></footer>
 <script>{
 /* ---- Change these two when things change ---- */
@@ -85,7 +85,7 @@ const $=s=>document.querySelector(s),all=(s,f)=>document.querySelectorAll(s).for
 const on=new Date()<new Date(OFFER.ends+'T00:00');
 all('[data-big]',e=>e.textContent=on?'$'+OFFER.price:'$29');
 all('[data-deal]',e=>{if(on)e.innerHTML=`<s>$29</s><b>$${29-OFFER.price} off with code ${OFFER.code}</b> until ${OFFER.endsText}`;else e.hidden=true});
-$('[data-line]').innerHTML=(WINDOWS_LIVE?['Mac and Windows','VST3 and AU']:['Mac','AU and VST3']).map(x=>`<span>${x}</span>`).join('');
+$('[data-line]').innerHTML=(WINDOWS_LIVE?['Available on Mac and Windows','VST3 and AU']:['Mac','AU and VST3']).map(x=>`<span>${x}</span>`).join('');
 $('[data-fmt]').textContent=WINDOWS_LIVE?'AU and VST3 on Mac, VST3 on Windows':'AU and VST3';
 $('[data-sys]').textContent=WINDOWS_LIVE?'Mac (Apple Silicon and Intel) and Windows 10 or 11':'Mac, Apple Silicon and Intel. Windows is on the way.';
 $('[data-daw]').textContent=WINDOWS_LIVE?'REF runs in DAWs that load AU or VST3 plugins, like Logic, Ableton Live and FL Studio. There is no Pro Tools (AAX) version yet.':'REF runs in Mac DAWs that load AU or VST3 plugins, like Logic, Ableton Live and FL Studio. Windows is on the way. There is no Pro Tools (AAX) version yet.';
