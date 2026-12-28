@@ -48,8 +48,8 @@
       USD: 'Full Mixing Template — Logic Pro Template — $60'
     },
     ref: {
-      GBP: 'REF — Reference Plugin for Mac — $29',
-      USD: 'REF — Reference Plugin for Mac — $29'
+      GBP: 'REF — Reference Plugin for Mac and Windows — $29',
+      USD: 'REF — Reference Plugin for Mac and Windows — $29'
     },
     template: {
       GBP: 'Free Mixing Logic Pro Template — Free',
