@@ -58,5 +58,20 @@
     "api/ref/*.js": {
       "includeFiles": "ref-*.json"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/vocals/audio/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://shop.danheale.com"
+        },
+        {
+          "key": "Vary",
+          "value": "Origin"
+        }
+      ]
+    }
+  ]
 }
