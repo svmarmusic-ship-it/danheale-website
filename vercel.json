@@ -9,37 +9,37 @@
     },
     {
       "source": "/production",
-      "destination": "https://wkze1g-qc.myshopify.com/collections/vocal-chains",
+      "destination": "https://shop.danheale.com/collections/vocal-chains",
       "permanent": false
     },
     {
       "source": "/production/thank-you",
-      "destination": "https://wkze1g-qc.myshopify.com/collections/vocal-chains",
+      "destination": "https://shop.danheale.com/collections/vocal-chains",
       "permanent": false
     },
     {
       "source": "/shop",
-      "destination": "https://wkze1g-qc.myshopify.com/",
+      "destination": "https://shop.danheale.com/",
       "permanent": false
     },
     {
       "source": "/shop/vocal-chains",
-      "destination": "https://wkze1g-qc.myshopify.com/collections/vocal-chains",
+      "destination": "https://shop.danheale.com/collections/vocal-chains",
       "permanent": false
     },
     {
       "source": "/shop/templates",
-      "destination": "https://wkze1g-qc.myshopify.com/collections/templates",
+      "destination": "https://shop.danheale.com/collections/templates",
       "permanent": false
     },
     {
       "source": "/shop/sample-packs",
-      "destination": "https://wkze1g-qc.myshopify.com/collections/sample-packs",
+      "destination": "https://shop.danheale.com/collections/sample-packs",
       "permanent": false
     },
     {
       "source": "/shop/plugins",
-      "destination": "https://wkze1g-qc.myshopify.com/collections/plugins",
+      "destination": "https://shop.danheale.com/collections/plugins",
       "permanent": false
     }
   ],
