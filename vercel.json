@@ -4,7 +4,12 @@
   "redirects": [
     {
       "source": "/REF",
-      "destination": "/ref",
+      "destination": "https://shop.danheale.com/products/ref",
+      "permanent": false
+    },
+    {
+      "source": "/ref",
+      "destination": "https://shop.danheale.com/products/ref",
       "permanent": false
     },
     {

@@ -11,7 +11,7 @@
 
 ## Products
 
-- [REF](https://www.danheale.com/ref): a reference plugin for Mac (AU and VST3) and Windows (VST3) with a built-in stem splitter
+- [REF](https://shop.danheale.com/products/ref): a reference plugin for Mac (AU and VST3) and Windows (VST3) with a built-in stem splitter
 - [Shop](https://www.danheale.com/shop): Logic Pro vocal chains, mixing templates and sample packs
 - [Free mix checker](https://www.danheale.com/check): compares a mix with a reference track in the browser, with nothing uploaded
 
