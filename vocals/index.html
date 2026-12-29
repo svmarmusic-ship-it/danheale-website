@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- SEO -->
-  <title>Vocal Mixing — Dan Heale</title>
-  <meta name="description" content="Vocal mixing from £80. Same process as the reels. 3–5 day turnaround.">
+  <title>Vocal Mixing, Mix and Master Online | Dan Heale</title>
+  <meta name="description" content="Vocal mixing from £80, full song mix and master £250, mastering from £60. Mixed by producer Dan Heale. Hear dry vs mixed, then book online.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.danheale.com/vocals">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.danheale.com/vocals">
-  <meta property="og:title" content="Vocal Mixing — Dan Heale">
-  <meta property="og:description" content="Vocal mixing from £80. Same process as the reels. 3–5 day turnaround.">
+  <meta property="og:title" content="Vocal Mixing, Mix and Master Online | Dan Heale">
+  <meta property="og:description" content="Vocal mixing from £80, full song mix and master £250, mastering from £60. Mixed by producer Dan Heale. Hear dry vs mixed, then book online.">
   <meta property="og:image" content="https://www.danheale.com/images/og-default.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vocal Mixing — Dan Heale">
-  <meta name="twitter:description" content="Vocal mixing from £80. Same process as the reels. 3–5 day turnaround.">
+  <meta name="twitter:title" content="Vocal Mixing, Mix and Master Online | Dan Heale">
+  <meta name="twitter:description" content="Vocal mixing from £80, full song mix and master £250, mastering from £60. Mixed by producer Dan Heale. Hear dry vs mixed, then book online.">
   <meta name="twitter:image" content="https://www.danheale.com/images/og-default.jpg">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -631,6 +631,30 @@
 
     .services-link a:hover { color: var(--text); }
 
+    /* ─── TOP LABEL, BUTTONS, CREDITS, QUESTIONS ────────── */
+    /* After polish.css rules, so these are scoped to win on this page. */
+    body.pg-vocals .hero h1.hero-kicker { max-width: calc(100vw - 40px); margin-bottom: 16px; font: 500 16px/1.5 'DM Sans', sans-serif; letter-spacing: 0; text-transform: none; color: var(--l); }
+    .hero-title { max-width: min(900px, calc(100vw - 40px)); font: 400 clamp(54px, 8vw, 96px)/.92 'Bebas Neue', Impact, sans-serif; letter-spacing: .01em; text-transform: uppercase; text-wrap: balance; color: var(--text); }
+    .hero-title em { display: block; margin-top: 8px; font-style: normal; color: var(--l); }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .price-grid + .price-subhead { margin-top: 72px; margin-bottom: 8px; }
+    .price-intro { margin-bottom: 28px; color: var(--text-mid); }
+    body.pg-vocals .price-grid + .price-note { margin-top: 28px; }
+    body.pg-vocals .price-note + .price-note { margin-top: 8px; }
+    .hero-actions a { text-decoration: none; }
+    .who, .faq { padding: 0 64px 100px; }
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .who-text p { color: var(--text-mid); margin-bottom: 16px; }
+    .who-text a, .faq a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .who-quote { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: #111017; }
+    .who-quote footer { display: block; padding: 0; border: 0; margin-top: 14px; font-size: 14px; color: var(--text-mid); }
+    .faq-list { max-width: 760px; }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary { padding: 18px 0; cursor: pointer; font-weight: 500; }
+    .faq details p { padding-bottom: 20px; color: var(--text-mid); }
+    @media (max-width: 900px) { .who, .faq { padding: 0 24px 72px; } .who-grid { grid-template-columns: 1fr; gap: 28px; } }
+
     /* ─── FOOTER ────────────────────────────────────────── */
     footer {
       padding: 48px 64px;
@@ -665,7 +689,7 @@
     }
 
     .hero > .hero-animate:nth-child(1) { animation-delay: 0.15s; }
-    .hero > .hero-animate:nth-child(2) { animation-delay: 0.30s; }
+    .hero > .hero-animate:nth-child(n+2) { animation-delay: 0.30s; }
 
     /* ─── SCROLL REVEAL ─────────────────────────────────── */
     .js .reveal {
@@ -795,7 +819,7 @@
       </ul>
     </li>
     <li><a href="/ref">REF</a></li>
-    <li><a href="/vocals" aria-current="page">Vocal Mixing</a></li>
+    <li><a href="/vocals" aria-current="page">Mixing &amp; Mastering</a></li>
     <li><a href="/suno-reproduction" style="color:var(--accent)">Suno Reproduction</a></li>
   </ul>
 
@@ -825,7 +849,7 @@
   <a href="/shop#plugins" class="nav-mobile-sub">Plugins</a>
   <a href="/shop#sample-packs" class="nav-mobile-sub">Sample Packs</a>
   <a href="/ref">REF</a>
-  <a href="/vocals" aria-current="page">Vocal Mixing</a>
+  <a href="/vocals" aria-current="page">Mixing &amp; Mastering</a>
   <a href="/suno-reproduction" style="color:var(--accent)">Suno Reproduction</a>
   <a href="/#contact" class="nav-cta">Get a quote</a>
 </div>
@@ -835,9 +859,15 @@
 
 <!-- ─── HERO ──────────────────────────────────────────────── -->
 <section class="hero" aria-label="Vocal mixing">
-  <h1 class="hero-animate">people keep asking if I'll mix their vocals.<em>yes. for money.</em></h1>
+  <h1 class="hero-kicker hero-animate">Vocal mixing, full song mixing and mastering</h1>
+  <p class="hero-title hero-animate">people keep asking if I'll mix their vocals.<em>yes. for money.</em></p>
 
-  <p class="hero-sub hero-animate">same process as the reels. your vocal, sitting properly in the track.</p>
+  <p class="hero-sub hero-animate">I'm Dan Heale, a producer and mix engineer from Newcastle. Send me your vocal and the beat, or the stems for the whole song. same process as the reels.</p>
+
+  <div class="hero-actions hero-animate">
+    <a class="cta-btn" href="#pricing">See prices</a>
+    <a class="ghost-btn" href="mailto:info@danheale.com?subject=Mixing%20question">Ask me first</a>
+  </div>
 
 </section>
 
@@ -853,8 +883,7 @@
 
   <div class="hear-grid" data-reveal-group>
     <article class="hear-card" data-ab data-dry-gain="0.75">
-      <span class="hear-tag">Pop &middot; Female Vocal</span>
-      <h3>Dry &#8594; Full chain</h3>
+      <h3>Pop female vocal: dry vs mixed</h3>
       <p>Zero processing vs the finished vocal chain.</p>
 
       <div class="hear-toggle" data-ab-toggle data-active="dry" role="group" aria-label="Version">
@@ -879,8 +908,7 @@
     </article>
 
     <article class="hear-card" data-ab data-dry-gain="0.84">
-      <span class="hear-tag">Dance &middot; Topline</span>
-      <h3>Dry &#8594; Full chain</h3>
+      <h3>Dance topline: dry vs mixed</h3>
       <p>Zero processing vs the finished vocal chain.</p>
 
       <div class="hear-toggle" data-ab-toggle data-active="dry" role="group" aria-label="Version">
@@ -911,7 +939,7 @@
 <!-- Prices and Stripe links swap with the £/$ toggle via /js/currency.js.
      The values in the HTML are the GBP defaults. -->
 <section class="pricing" id="pricing" aria-labelledby="pricing-heading">
-  <h2 class="section-title reveal" id="pricing-heading">Pricing</h2>
+  <h2 class="section-title reveal" id="pricing-heading">Mixing prices</h2>
 
   <div class="price-grid">
     <article class="price-card reveal">
@@ -973,7 +1001,72 @@
     </article>
   </div>
 
+  <h2 class="section-title price-subhead reveal" id="mastering">Mastering prices</h2>
+  <p class="price-intro reveal">Already happy with your mix? Just get it mastered.</p>
+
+  <div class="price-grid">
+    <article class="price-card reveal">
+      <h3>1-Stem Master</h3>
+      <div class="price-amount" data-price="master1">£60</div>
+      <p>Your finished stereo mix, mastered for release.</p>
+      <ul class="price-turnaround">
+        <li>2–3 days</li>
+        <li>send 1 stereo WAV</li>
+        <li>1 round of revisions</li>
+      </ul>
+      <div class="price-actions">
+        <a class="pay-btn" data-tier="master_1_stem" href="mailto:info@danheale.com?subject=1-Stem%20Master%20booking">Email to book</a>
+      </div>
+    </article>
+
+    <article class="price-card reveal">
+      <h3>3-Stem Master</h3>
+      <div class="price-amount" data-price="master3">£90</div>
+      <p>More control over the low end, so the kick and bass can be fixed without touching the rest.</p>
+      <ul class="price-turnaround">
+        <li>2–3 days</li>
+        <li>send kick, bass, everything else</li>
+        <li>1 round of revisions</li>
+      </ul>
+      <div class="price-actions">
+        <a class="pay-btn" data-tier="master_3_stem" href="mailto:info@danheale.com?subject=3-Stem%20Master%20booking">Email to book</a>
+      </div>
+    </article>
+
+    <article class="price-card reveal">
+      <h3>Full Stem Master</h3>
+      <div class="price-amount" data-price="masterFull">£130</div>
+      <p>The most control. Each part of the track can be adjusted on its own.</p>
+      <ul class="price-turnaround">
+        <li>3–5 days</li>
+        <li>send kick, bass, drums, synths, vocals, FX, everything else</li>
+        <li>2 rounds of revisions</li>
+      </ul>
+      <div class="price-actions">
+        <a class="pay-btn" data-tier="master_full_stem" href="mailto:info@danheale.com?subject=Full%20Stem%20Master%20booking">Email to book</a>
+      </div>
+    </article>
+  </div>
+
   <p class="price-note">extra rounds <span data-price="extraRound">£25</span> each. 'one more tweak' is never one.</p>
+  <p class="price-note">finished beat, just need the vocal in it? go for a vocal mix. separate stems and it still needs mixing? that's Mix &amp; Master, not a stem master.</p>
+</section>
+
+
+<!-- ─── WHO'S MIXING IT ───────────────────────────────────── -->
+<section class="who" aria-labelledby="who-heading">
+  <h2 class="section-title reveal" id="who-heading">Who's mixing it</h2>
+  <div class="who-grid">
+    <div class="who-text reveal">
+      <p>I've been making and mixing records for over 10 years, with 100M+ streams and 133 verified credits on Muso. Recent mixes include Sweet Talk by Chrissy Meechan, The Way You Love Me by Pink Panda, Chrissy Meechan and Marco Nobel, and The Baddest by DJ YUKI.</p>
+      <p>I work from my own studio in Newcastle with artists all over the world.</p>
+      <p><a href="https://muso.ai/profile/3d8a2caf-c17b-4d32-996d-e0e7f318cc7c" target="_blank" rel="noopener noreferrer">See my verified credits on Muso &#8594;</a></p>
+    </div>
+    <blockquote class="who-quote reveal">
+      <p>"As always, Dan brings everything to the table. He understands exactly what I want and where I want to go to with a track. Always finds a way to add the last piece to give the production the final finish and the quality of his mixing and mastering is outstanding."</p>
+      <footer>Tobi, repeat client, Germany</footer>
+    </blockquote>
+  </div>
 </section>
 
 
@@ -984,16 +1077,52 @@
   <div class="how-steps">
     <div class="how-step reveal">
       <h3>Pay &amp; book</h3>
-      <p>Pick a tier above and pay through Stripe.</p>
+      <p>Pick a mix above and pay through Stripe. For mastering, email me and I'll send a payment link.</p>
     </div>
     <div class="how-step reveal">
       <h3>Send your files</h3>
-      <p>Send stems or a dry vocal WAV plus the beat to <a href="mailto:info@danheale.com">info@danheale.com</a> (WeTransfer or Google Drive link), song title in the subject.</p>
+      <p>Send your stems, your finished mix, or a dry vocal WAV plus the beat to <a href="mailto:info@danheale.com">info@danheale.com</a> (WeTransfer or Google Drive link), song title in the subject.</p>
     </div>
     <div class="how-step reveal">
-      <h3>Get your mix back</h3>
-      <p>In 3–5 days (5–7 for mix &amp; master).</p>
+      <h3>Get your track back</h3>
+      <p>In 3–5 days for vocals, 5–7 for mix &amp; master, 2–5 for mastering.</p>
     </div>
+  </div>
+</section>
+
+
+<!-- ─── QUESTIONS ─────────────────────────────────────────── -->
+<section class="faq" id="questions" aria-labelledby="faq-heading">
+  <h2 class="section-title reveal" id="faq-heading">Questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>How much does it cost to get vocals mixed?</summary>
+      <p><span data-price="vocalMix">£80</span> for a lead vocal. <span data-price="fullVocalMix">£150</span> for lead, backing vocals and ad-libs. <span data-price="mixMaster">£250</span> for the whole song, mixed and mastered.</p>
+    </details>
+    <details>
+      <summary>How much does mastering cost?</summary>
+      <p><span data-price="master1">£60</span> from one stereo file, <span data-price="master3">£90</span> from three stems, <span data-price="masterFull">£130</span> from full stems.</p>
+    </details>
+    <details>
+      <summary>Which master do I need?</summary>
+      <p>If you're happy with the mix, the 1-stem master. If the kick and bass aren't quite right, 3-stem. If you want each part of the track adjusted on its own, full stem. All of them start from a finished mix.</p>
+    </details>
+    <details>
+      <summary>How long does it take?</summary>
+      <p>3 to 5 days for vocals. 5 to 7 days for a full mix and master. 2 to 3 days for a 1-stem or 3-stem master, 3 to 5 for full stem.</p>
+    </details>
+    <details>
+      <summary>How many revisions do I get?</summary>
+      <p>One round on Vocal Mix, two on Full Vocal Mix, three on Mix &amp; Master. One on the 1-stem and 3-stem masters, two on the full stem master. Extra rounds are <span data-price="extraRound">£25</span> each.</p>
+    </details>
+    <details>
+      <summary>Can you comp my takes together?</summary>
+      <p>Yes. Vocal comping is <span data-price="comping">£50</span> extra on Full Vocal Mix or Mix &amp; Master.</p>
+    </details>
+    <details>
+      <summary>What if my song is over 4 minutes or has more than 30 stems?</summary>
+      <p>Email me at <a href="mailto:info@danheale.com">info@danheale.com</a> before you book.</p>
+    </details>
   </div>
 </section>
 
@@ -1009,7 +1138,9 @@
 
 <!-- ─── SERVICES LINK (quiet) ─────────────────────────────── -->
 <p class="services-link">
-  need a whole track made, not just the vocals? <a href="/#services">see all services &#8594;</a>
+  need a whole track made, not just the vocals? <a href="/#services">see all services &#8594;</a><br>
+  not sure what's wrong with your mix? <a href="/check">try the free mix checker &#8594;</a><br>
+  got a Suno demo that needs rebuilding? <a href="/suno-reproduction">Suno reproduction &#8594;</a>
 </p>
 
 </main>
@@ -1042,15 +1173,59 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Vocal Mixing",
+  "name": "Vocal mixing, mixing and mastering",
+  "serviceType": "Audio mixing and mastering",
+  "url": "https://www.danheale.com/vocals",
+  "areaServed": "Worldwide",
   "provider": {
     "@type": "Person",
     "name": "Dan Heale",
     "url": "https://www.danheale.com/"
   },
-  "description": "Vocal mixing from £80. Same process as the reels. 3–5 day turnaround.",
-  "url": "https://www.danheale.com/vocals",
-  "areaServed": "Worldwide"
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Vocal Mix",
+      "price": "80",
+      "priceCurrency": "GBP",
+      "description": "Lead vocal tuned, cleaned and compressed. 3 to 5 days, 1 round of revisions."
+    },
+    {
+      "@type": "Offer",
+      "name": "Full Vocal Mix",
+      "price": "150",
+      "priceCurrency": "GBP",
+      "description": "Lead, backing vocals and ad-libs. 3 to 5 days, 2 rounds of revisions."
+    },
+    {
+      "@type": "Offer",
+      "name": "Mix & Master",
+      "price": "250",
+      "priceCurrency": "GBP",
+      "description": "The whole song mixed and mastered. Up to 30 stems and 4 minutes. 5 to 7 days, 3 rounds of revisions."
+    },
+    {
+      "@type": "Offer",
+      "name": "1-Stem Master",
+      "price": "60",
+      "priceCurrency": "GBP",
+      "description": "A finished stereo mix mastered for release. 2 to 3 days, 1 round of revisions."
+    },
+    {
+      "@type": "Offer",
+      "name": "3-Stem Master",
+      "price": "90",
+      "priceCurrency": "GBP",
+      "description": "Mastered from kick, bass and everything else. 2 to 3 days, 1 round of revisions."
+    },
+    {
+      "@type": "Offer",
+      "name": "Full Stem Master",
+      "price": "130",
+      "priceCurrency": "GBP",
+      "description": "Mastered from kick, bass, drums, synths, vocals, FX and everything else. 3 to 5 days, 2 rounds of revisions."
+    }
+  ]
 }
 </script>
 

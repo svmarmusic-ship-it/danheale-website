@@ -5,7 +5,7 @@
 ## Services
 
 - [Ghost production, mixing and remixes](https://www.danheale.com/): full tracks from concept to master, with stems and full ownership
-- [Vocal mixing](https://www.danheale.com/vocals): from £80, with full song mix and master from £250
+- [Mixing and mastering](https://www.danheale.com/vocals): vocal mixing from £80, full song mix and master £250, mastering from £60 (1-stem £60, 3-stem £90, full stem £130)
 - [Suno reproduction](https://www.danheale.com/suno-reproduction): rebuilds AI demos from scratch as human-made productions
 - [DJ bookings](https://www.danheale.com/dj): house and deep house, club nights, festivals and residencies
 
