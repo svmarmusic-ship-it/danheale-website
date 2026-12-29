@@ -51,7 +51,7 @@
   ],
   "functions": {
     "api/ref/*.js": {
-      "includeFiles": "ref-release.json"
+      "includeFiles": "ref-*.json"
     }
   }
 }

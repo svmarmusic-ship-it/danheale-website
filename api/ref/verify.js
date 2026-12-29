@@ -13,10 +13,25 @@
 // REF removes a stored key ONLY on a 200 "invalid"/"disabled". Everything else
 // (rate limit, Payhip down, secret missing) is covered by REF's 7-day offline grace.
 //
+// Keys come from two shops:
+//   Shopify  "01002-1A2B3-C4D5E-6F708": the order number, then the first 15
+//            characters of HMAC-SHA256("REF:<order number>") in capitals. The
+//            Shopify order confirmation email works out the same key with the
+//            same private code, so nothing has to be stored or looked up.
+//            To switch one off (a refund), add the order number to ref-blocked.json.
+//   Payhip   everything else is checked with Payhip, as before.
+//
 // Vercel environment variables:
+//   REF_SHOP_CODE              private code shared with the Shopify order email
+//                              (32+ characters). Never change it: that would turn
+//                              off every key sold on Shopify.
 //   PAYHIP_REF_SECRET          required: REF's product secret key from Payhip
 //   UPSTASH_REDIS_REST_URL     optional: shared rate limiting across all instances
 //   UPSTASH_REDIS_REST_TOKEN   optional: (without them each instance counts on its own)
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const PAYHIP_VERIFY = 'https://payhip.com/api/v2/license/verify';
 
@@ -95,6 +110,31 @@ function readKey(req) {
   }
   const key = body && typeof body === 'object' ? body.licence_key ?? body.license_key : undefined;
   return typeof key === 'string' ? key.trim() : '';
+}
+
+// --- Shopify -----------------------------------------------------------------
+const SHOP_KEY = /^(\d{5,8})-([0-9A-F]{5})-([0-9A-F]{5})-([0-9A-F]{5})$/;
+
+// 'active' | 'disabled', or null when it isn't one of our Shopify keys
+export function checkShopKey(key, code, blocked = readBlocked()) {
+  const m = SHOP_KEY.exec(key.toUpperCase());
+  if (!m || typeof code !== 'string' || code.length < 32) return null;
+  const order = String(Number(m[1]));
+  if (order.padStart(5, '0') !== m[1]) return null;
+  const want = crypto.createHmac('sha256', code).update(`REF:${order}`).digest('hex').slice(0, 15).toUpperCase();
+  const got = m[2] + m[3] + m[4];
+  if (!crypto.timingSafeEqual(Buffer.from(want), Buffer.from(got))) return null;
+  return blocked.includes(order) ? 'disabled' : 'active';
+}
+
+function readBlocked() {
+  try {
+    const list = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'ref-blocked.json'), 'utf8'));
+    return Array.isArray(list) ? list.map((n) => String(n).replace(/\D/g, '')) : [];
+  } catch (err) {
+    console.error('REF verify: ref-blocked.json:', err?.message || err);
+    return [];
+  }
 }
 
 // --- Payhip ------------------------------------------------------------------
@@ -187,6 +227,17 @@ export default async function handler(req, res) {
 
   // a key Payhip could never have issued: no need to ask
   if (!KEY_PATTERN.test(key)) return send(res, 200, false, 'invalid', MESSAGES.invalid);
+
+  const shop = checkShopKey(key, process.env.REF_SHOP_CODE?.trim());
+  if (shop) {
+    console.log('REF verify: %s -> %s (Shopify)', mask(key), shop);
+    return send(res, 200, shop === 'active', shop, MESSAGES[shop]);
+  }
+  // looks like a Shopify key but the code isn't set: never call it "invalid"
+  if ((process.env.REF_SHOP_CODE?.trim().length ?? 0) < 32 && SHOP_KEY.test(key.toUpperCase())) {
+    console.error('REF verify: REF_SHOP_CODE is not set, or too short');
+    return send(res, 503, false, 'not_configured', MESSAGES.not_configured);
+  }
 
   const secret = process.env.PAYHIP_REF_SECRET;
   if (!secret) {
