@@ -72,6 +72,15 @@
           "value": "Origin"
         }
       ]
+    },
+    {
+      "source": "/downloads/chains/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }
