@@ -14,6 +14,7 @@ const CHAINS = {
   'billie-eilish-horror-vocal-chain': { name: 'Billie Eilish horror vocal chain', list: 11 },
   'lil-nas-x-style-vocal-chain': { name: 'Lil Nas X style vocal chain', list: 11 },
   'luis-fonsi-style-vocal-chain': { name: 'Luis Fonsi style vocal chain', list: 11 },
+  'olivia-dean-style-vocal-chain': { name: 'Olivia Dean style vocal chain', list: 11 },
   'uad-vocal-chain': { name: 'UAD vocal chain', list: 11 },
 };
 
